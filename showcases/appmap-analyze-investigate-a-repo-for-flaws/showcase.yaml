@@ -1,0 +1,141 @@
+meta:
+  title: /appmap-analyze - Investigate a repo for flaws
+  description: "The appmap-analyze skill finds bugs by running your code: your AI agent records AppMap traces of your tests, writes the tests that are missing, and reports each problem with the trace that proves it."
+  notes: |-
+    Template: feature explainer, made for the 4:3 embed. The target length is 75 s, not the template's 45 s, because there are ten scenes. It opens with a title card, which the template doesn't have. No voiceover, so timing comes from the captions.
+
+    The skill works with any AI agent that runs skills, not only Claude. Slides and captions say 'your AI agent' or 'the agent', and no picture is styled as one agent's product.
+
+    Captions are written the way a person would say them aloud: whole sentences, with 'it' and 'you', and words like 'first', 'then' and 'here' to join them.
+
+    What the skill does: you point it at a project, a branch or a component, and it asks 'what is wrong with this code?'. It needs no baseline and no AppMap setup. The agent finds the functions the tests never called, and writes tests for the error cases. A trace of a test includes the web requests that come in, the requests the code sends out, and its database queries. The agent records a trace of every test and searches the traces. For a branch it also records the same tests on the base and on the head and compares the traces. It runs each finding again with recording off, to be sure the recording didn't cause it, and writes a report with the findings first. The skill is in beta.
+
+    Left out on purpose: the skill can also answer one question in chat, with no report. That slide was cut to keep the video short.
+
+    One thing the video simplifies: in the skill, the agent records your own tests first, and those traces are how it finds the functions that were never called. The video shows finding the gaps before recording.
+
+    The one example, used only as supporting pictures: a made-up thermostat service, a small web app with a database that sends commands to thermostats over HTTP, and a branch of it called retry-on-busy. When a thermostat answers 'busy', the service sends it 4,309 requests in 5 seconds with no wait, until it times out. On the branch, a timeout answers 200 where the base answered 504. Nothing here is a trace of a real app; every picture is a drawn graphic, not a screenshot.
+  loop: true
+  view: embed
+  template: feature-explainer
+  sceneMaxMs: 8000
+  targetMs: 75000
+
+scenes:
+  - id: title
+    theme: statement
+    eyebrow: Title
+    title: "/appmap-analyze: Investigate a repo for flaws"
+    note: "A title card: the skill's name under the AppMap logo, so the viewer knows what the video is about before the background starts."
+    captions: []
+    media:
+      kind: image
+      asset: appmap-mark
+      alt: "AppMap logo: a white A on a pink circle"
+      frame: mark
+  - id: hook
+    theme: console
+    eyebrow: Why runtime data
+    title: Analyzing code with runtime data finds problems that may otherwise be missed
+    note: "Graphic hook.tsx: the advantage of runtime data, shown on one loop. Left: three lines of source, a retry loop that looks fine. Right, at 2 s: what a trace of it shows, 4,309 requests in 5 seconds. The same number comes back on the finding slide."
+    captions: [ { text: This loop looks fine when you read it. }, { text: "Run it, and it sends 4,309 requests." } ]
+    media:
+      kind: graphic
+      graphic: hook
+      alt: "Left: three lines of source, a retry loop that looks fine when you read it. Right: when you run it, 4,309 requests to one busy thermostat in 5 seconds"
+      frame: full
+
+  - id: ask
+    theme: console
+    eyebrow: How to use it
+    title: Analyze a project, branch, or component
+    note: "Graphic ask.tsx: a drawn agent prompt, not styled as any one agent's product, with '/appmap-analyze the retry-on-busy branch' typed in. Under it, the three things you can point it at; the branch is marked as this video's example. The three cards come in after 1 s."
+    captions: [ { text: "Point it at a branch, a component, or a project." }, { text: There's nothing to set up first. } ]
+    media:
+      kind: graphic
+      graphic: ask
+      alt: "A prompt with the request '/appmap-analyze the retry-on-busy branch', above three cards: a branch, a component, a project"
+      frame: full
+  - id: gaps
+    theme: console
+    eyebrow: What the agent does
+    title: The agent adds essential integration tests
+    note: "Graphic gaps.tsx: how the agent decides which tests are missing. Left: four functions of the thermostat service with how often your tests call each. The two with 0 calls are marked at 2 s. Right, at 3.5 s: the test the agent writes for each."
+    captions: [ { text: "First, it identifies code that is changed but untested." }, { text: Then it adds integration test coverage. } ]
+    media:
+      kind: graphic
+      graphic: gaps
+      alt: "Four functions with how often the tests call each. Two have 0 calls, and an arrow leads from each to a new test: a busy thermostat, and a slow reply"
+      frame: full
+  - id: flow
+    theme: console
+    eyebrow: What the agent does
+    title: "Integration tests cover the whole flow: requests, I/O, code, and database queries"
+    note: "Graphic flow.tsx: what one new test covers. The trace of test_busy_thermostat, step by step, each labelled with its kind: the web request that comes in, a database query, the service's own code, the request it sends out to the thermostat, and another database query. Steps 3 to 5 come in one by one."
+    captions:
+      - text: Each new test runs a whole flow.
+      - text: Its trace picks up every web request and every query.
+    media:
+      kind: graphic
+      graphic: flow
+      alt: "The trace of one new test, step by step: a web request in, a database query, the service's own code, a request out to the thermostat, and another database query"
+      frame: full
+
+  - id: work
+    theme: console
+    eyebrow: What the agent does
+    title: It runs every test and records a trace of each one
+    note: "Graphic work.tsx: the test run as the agent reports it. Five tests, each with a trace; the two new ones are labelled. Both new tests fail, which makes each a finding (findings 1 and 2 in the report). Rows 3 to 5 come in one by one."
+    captions: [ { text: Then it runs all of the tests. }, { text: "If a generated test fails, that's a finding." } ]
+    media:
+      kind: graphic
+      graphic: work
+      alt: A list of five tests, each with a trace. Three pass. The two new tests, a slow reply and a busy thermostat, fail and are marked as findings
+      frame: full
+  - id: compare
+    theme: console
+    eyebrow: What the agent does
+    title: For a branch, it runs the same tests on the base and the head, and compares the traces
+    note: "Graphic compare.tsx: why comparing traces is powerful. One test, a slow reply, on the base (main) and on the head (retry-on-busy). The first three steps match. The last differs: the base raises Timeout and answers 504, the head returns False and answers 200. The head column comes in at 1.5 s, the mark at 3 s, and the one-line difference at 4.2 s. Only for a branch: a whole project has no base."
+    captions: [ { text: "When analyzing a branch, each test is run on both the base and head revisions." }, { text: "Here, a return value has changed." } ]
+    media:
+      kind: graphic
+      graphic: compare
+      alt: "The trace of one test on the base and on the head, side by side. Three steps match. The last differs: the base raises Timeout and answers 504, the head returns False and answers 200"
+      frame: full
+
+  - id: report
+    theme: console
+    eyebrow: What you get
+    title: You get a report that lists the findings first
+    note: "Graphic report.tsx: the report, drawn small. Three findings with red, amber and green markers and the kind of evidence each has, then one line with the totals. Findings 2 and 3 and the totals come in one by one."
+    captions: [ { text: "Problems are summarized in a report." }, { text: The most important issues are presented first. } ]
+    media:
+      kind: graphic
+      graphic: report
+      alt: A report with three findings, marked red, amber and green, each with its kind of evidence, and a line of totals under them
+      frame: full
+
+  - id: finding
+    theme: console
+    eyebrow: What you get
+    title: Each finding shows the trace that proves it
+    note: "Graphic finding.tsx: finding 1 from the report, drawn large, with the trace excerpt under it: one web request in, one send, then a request out repeated 4,309 times. The line '4309x' is marked at 2 s. The count is the point: you can't get it from reading the code."
+    captions: [ { text: Each finding is presented with the runtime evidence that revealed it. } ]
+    media:
+      kind: graphic
+      graphic: finding
+      alt: "Finding 1: a busy thermostat gets 4,309 requests in 5 seconds, with no wait. Under it, a trace excerpt: one web request in, one send, then a request out repeated 4,309 times"
+      frame: full
+
+  - id: end
+    theme: console
+    eyebrow: Close
+    title: Get the appmap-analyze skill
+    note: "Graphic end.tsx: the end card. GitHub's logo and the repository's name, getappmap/skills, drawn large so a viewer of the video file can read it and type it. Under it, a line that the skill works with any AI agent. It doesn't say 'beta', because the video will outlive that. It is a picture, not a link: the studio's own GitHub button can only say 'View on GitHub'."
+    captions: [ { text: You'll find the skill on GitHub. } ]
+    media:
+      kind: graphic
+      graphic: end
+      alt: "GitHub's logo beside the repository's name, getappmap/skills. Under it: works with any AI agent that runs skills"
+      frame: full

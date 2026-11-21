@@ -14,7 +14,9 @@ meta:
 
     One thing the video simplifies: in the skill, the agent records your own tests first, and those traces are how it finds the functions that were never called. The video shows finding the gaps before recording.
 
-    The one example, used only as supporting pictures: a made-up thermostat service, a small web app with a database that sends commands to thermostats over HTTP, and a branch of it called retry-on-busy. When a thermostat answers 'busy', the service sends it 4,309 requests in 5 seconds with no wait, until it times out. On the branch, a timeout answers 200 where the base answered 504. Nothing here is a trace of a real app; every picture is a drawn graphic, not a screenshot.
+    The one example, used only as supporting pictures: a made-up thermostat service, a small web app with a database that sends commands to thermostats over HTTP, and a branch of it called retry-on-busy. When a thermostat answers 'busy', the service's retry loop looks like it asks the thermostat again, but it never does: it sends one request, then reads the same saved reply 4,309 times in 1 second, until it times out. On the branch, a timeout answers 200 where the base answered 504. Nothing here is a trace of a real app; every picture is a drawn graphic, not a screenshot.
+
+    Where the loop example comes from: finding 1 of a real appmap-analyze report on the endaq-device project (https://github.com/land-of-apps/endaq-device/blob/gateway-analysis/appmap-analysis/REPORT.md). There, a busy gateway got one HTTP request, and the caller then decoded the same reply 4,309 times in 1 second with nothing sent in between. The thermostat service keeps that bug as it was found, with simpler names.
   loop: true
   view: embed
   template: feature-explainer
@@ -37,12 +39,12 @@ scenes:
     theme: console
     eyebrow: Why runtime data
     title: Analyzing code with runtime data finds problems that may otherwise be missed
-    note: "Graphic hook.tsx: the advantage of runtime data, shown on one loop. Left: three lines of source, a retry loop that looks fine. Right, at 2 s: what a trace of it shows, 4,309 requests in 5 seconds. The same number comes back on the finding slide."
-    captions: [ { text: This loop looks fine when you read it. }, { text: "Run it, and it sends 4,309 requests." } ]
+    note: "Graphic hook.tsx: the advantage of runtime data, shown on one loop as one sequence diagram. Two lifelines, service and thermostat: one request out, 'busy' back. Under that, a loop frame ('loop while reply.busy') holds a call the service makes to itself, read_reply(), and a dashed arrow to the thermostat, because the loop looks like it asks again. Beside the frame: 'EXPECTED ~3x'. All of that is on screen from the first frame. At 4 s, when the second caption starts, the dashed arrow is crossed out in red and 'ACTUAL 4,309x' comes in. If the first caption's length changes, change RUN_AT in the graphic to match. The same number comes back on the finding slide."
+    captions: [ { text: This loop looks like it asks the thermostat again. }, { text: "Run it, and it only ever asks once." } ]
     media:
       kind: graphic
       graphic: hook
-      alt: "Left: three lines of source, a retry loop that looks fine when you read it. Right: when you run it, 4,309 requests to one busy thermostat in 5 seconds"
+      alt: "A sequence diagram of a service and a thermostat. The service sends one request and gets 'busy' back. Then a loop, 'while reply.busy', calls read_reply() on the service itself; a dashed arrow from the loop to the thermostat is crossed out in red. Beside the loop: expected about 3 times, actual 4,309 times"
       frame: full
 
   - id: ask
@@ -60,12 +62,12 @@ scenes:
     theme: console
     eyebrow: What the agent does
     title: The agent adds essential integration tests
-    note: "Graphic gaps.tsx: how the agent decides which tests are missing. Left: four functions of the thermostat service with how often your tests call each. The two with 0 calls are marked at 2 s. Right, at 3.5 s: the test the agent writes for each."
+    note: "Graphic gaps.tsx: how the agent decides which tests are missing. The question is whether your tests run what this branch changed, not how often a function is called. Left, from the first frame: the four functions the retry-on-busy branch changed, each with a tick (ran in a test) or a cross (never ran), and the total, '1 of 4 ran in your tests'. The three rows with a cross get a red outline at 1.5 s. Right, at 4.1 s, when the second caption starts: the two tests the agent adds, each named for the behavior it drives. test_busy_thermostat reaches two of the functions, test_slow_reply the third. Then the total, '4 of 4 with the new tests'. If the first caption's length changes, change ADD_AT in the graphic to match."
     captions: [ { text: "First, it identifies code that is changed but untested." }, { text: Then it adds integration test coverage. } ]
     media:
       kind: graphic
       graphic: gaps
-      alt: "Four functions with how often the tests call each. Two have 0 calls, and an arrow leads from each to a new test: a busy thermostat, and a slow reply"
+      alt: "The four functions the branch changed, each marked as run by a test or never run. One ran; three never ran. Two new tests, a busy thermostat and a slow reply, point at the three that never ran. Totals: 1 of 4 ran in your tests, 4 of 4 with the new tests"
       frame: full
   - id: flow
     theme: console
@@ -120,12 +122,12 @@ scenes:
     theme: console
     eyebrow: What you get
     title: Each finding shows the trace that proves it
-    note: "Graphic finding.tsx: finding 1 from the report, drawn large, with the trace excerpt under it: one web request in, one send, then a request out repeated 4,309 times. The line '4309x' is marked at 2 s. The count is the point: you can't get it from reading the code."
+    note: "Graphic finding.tsx: finding 1 from the report, drawn large, with the trace excerpt under it: one web request in, one send, one request out to the thermostat, then read_reply called 4,309 times. At 2 s the line '4309x' is marked, and two labels come in: 'the only request sent' and 'the cached reply, not a new request'. The point: each pass of the loop looks like a retry, but it only replays the reply the service already has, and only the trace shows that."
     captions: [ { text: Each finding is presented with the runtime evidence that revealed it. } ]
     media:
       kind: graphic
       graphic: finding
-      alt: "Finding 1: a busy thermostat gets 4,309 requests in 5 seconds, with no wait. Under it, a trace excerpt: one web request in, one send, then a request out repeated 4,309 times"
+      alt: "Finding 1: the retry loop never retries, it replays one cached reply. Under it, a trace excerpt: one web request in, one send, one request out to the thermostat, then read_reply called 4,309 times, each time returning the cached reply"
       frame: full
 
   - id: end

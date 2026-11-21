@@ -1,63 +1,111 @@
-/* How the agent decides which tests are missing. Left: four functions of the
- * made-up thermostat client, with how often your tests call each. The two
- * with 0 calls are marked at 2 s. Right, at 3.5 s: the test the agent writes
- * for each. The left list is on screen from the first frame. */
+/* How the agent decides which tests are missing. The question is not how
+ * often a function is called, but whether your tests run what this branch
+ * changed. Left, from the first frame: the four functions the retry-on-busy
+ * branch changed in the made-up thermostat service, each with a tick (ran in
+ * a test) or a cross (never ran), and the total, "1 of 4". The three rows
+ * with a cross get a red outline at 1.5 s. Right, when the second caption
+ * starts: the two tests the agent adds, each named for the behavior it
+ * drives. One test reaches two of the functions. Then the total with the
+ * new tests, "4 of 4". */
 const MONO = "ui-monospace, Menlo, monospace";
 const RED = "#f87171";
 const GREEN = "#4ade80";
+const ADD_AT = 4.1; // seconds: when the second caption starts
 
 const FUNCS = [
-  { name: "Transport.send", calls: 12 },
-  { name: "Thermostat.read_temperature", calls: 8 },
-  { name: "Transport.handle_busy", calls: 0, test: "test_busy_thermostat", what: "a busy thermostat" },
-  { name: "Transport.on_timeout", calls: 0, test: "test_slow_reply", what: "a slow reply" },
+  { name: "Transport.send", ran: true },
+  { name: "Transport.handle_busy", ran: false },
+  { name: "Transport.retry", ran: false },
+  { name: "Transport.on_timeout", ran: false },
 ];
+const ROW_Y = (i: number) => 92 + i * 90;
+const MID = (i: number) => ROW_Y(i) + 38;
+
+function Mark({ x, y, ran }: { x: number; y: number; ran: boolean }) {
+  const color = ran ? GREEN : RED;
+  return (
+    <g>
+      <circle cx={x} cy={y} r={18} fill="none" stroke={color} strokeWidth={3.5} />
+      {ran ? (
+        <path d={`M ${x - 9} ${y} l 6 7 l 11 -13`} fill="none" stroke={color} strokeWidth={4} strokeLinecap="round" strokeLinejoin="round" />
+      ) : (
+        <path d={`M ${x - 7} ${y - 7} l 14 14 m 0 -14 l -14 14`} stroke={color} strokeWidth={4} strokeLinecap="round" />
+      )}
+    </g>
+  );
+}
+
+function Test({ y, name, what }: { y: number; name: string; what: string }) {
+  return (
+    <g>
+      <rect x={820} y={y} width={390} height={76} rx={16} fill="var(--secondary)" stroke={GREEN} strokeWidth={2.5} />
+      <text x={846} y={y + 33} fill="var(--foreground)" fontSize={23} fontFamily={MONO} fontWeight={700}>
+        {name}
+      </text>
+      <text x={846} y={y + 61} fill="var(--muted-foreground)" fontSize={20}>
+        {what}
+      </text>
+    </g>
+  );
+}
+
+function Head({ y }: { y: number }) {
+  return <path d={`M 664 ${y} l 16 -10 v 20 z`} fill={GREEN} />;
+}
 
 export default function Gaps() {
   return (
     <div className="h-full w-full" style={{ background: "var(--card)" }}>
       <style>{`
         @keyframes aa-gaps-fade { from { opacity: 0; } to { opacity: 1; } }
-        @keyframes aa-gaps-in { from { opacity: 0; transform: translateX(-16px); } to { opacity: 1; transform: none; } }
-        .aa-gaps-mark { animation: aa-gaps-fade 0.5s ease-out 2s both; }
+        @keyframes aa-gaps-in { from { opacity: 0; transform: translateX(16px); } to { opacity: 1; transform: none; } }
+        .aa-gaps-mark { animation: aa-gaps-fade 0.5s ease-out 1.5s both; }
         .aa-gaps-new { animation: aa-gaps-in 0.5s ease-out both; }
       `}</style>
       <svg viewBox="0 0 1280 560" style={{ width: "100%", height: "74%", fontFamily: "var(--font-body)" }} preserveAspectRatio="xMidYMid meet">
         <text x={70} y={62} fill="var(--muted-foreground)" fontSize={24} fontWeight={700}>
-          HOW OFTEN YOUR TESTS CALL IT
+          CHANGED ON THIS BRANCH
         </text>
-        <text x={800} y={62} fill="var(--muted-foreground)" fontSize={24} fontWeight={700} className="aa-gaps-new" style={{ animationDelay: "3.5s" }}>
-          TESTS THE AGENT ADDS
+        <text x={650} y={62} textAnchor="end" fill="var(--muted-foreground)" fontSize={24} fontWeight={700}>
+          RAN IN A TEST?
         </text>
-        {FUNCS.map((f, i) => {
-          const y = 92 + i * 108;
-          const zero = f.calls === 0;
-          return (
-            <g key={f.name}>
-              <rect x={70} y={y} width={620} height={88} rx={16} fill="var(--secondary)" stroke="var(--border)" strokeWidth={1.5} />
-              {zero ? <rect x={70} y={y} width={620} height={88} rx={16} fill="none" stroke={RED} strokeWidth={3} className="aa-gaps-mark" /> : null}
-              <text x={98} y={y + 54} fill="var(--foreground)" fontSize={25} fontFamily={MONO}>
-                {f.name}
-              </text>
-              <text x={664} y={y + 54} textAnchor="end" fill={zero ? RED : "var(--muted-foreground)"} fontSize={25} fontWeight={700}>
-                {f.calls} calls
-              </text>
-              {zero ? (
-                <g className="aa-gaps-new" style={{ animationDelay: `${3.5 + (i - 2) * 0.5}s` }}>
-                  <line x1={700} y1={y + 44} x2={778} y2={y + 44} stroke={GREEN} strokeWidth={3} />
-                  <path d={`M 778 ${y + 44} l -14 -9 v 18 z`} fill={GREEN} />
-                  <rect x={800} y={y} width={410} height={88} rx={16} fill="var(--secondary)" stroke={GREEN} strokeWidth={2} />
-                  <text x={826} y={y + 38} fill="var(--foreground)" fontSize={24} fontFamily={MONO} fontWeight={700}>
-                    {f.test}
-                  </text>
-                  <text x={826} y={y + 70} fill="var(--muted-foreground)" fontSize={21}>
-                    {f.what}
-                  </text>
-                </g>
-              ) : null}
-            </g>
-          );
-        })}
+        {FUNCS.map((f, i) => (
+          <g key={f.name}>
+            <rect x={70} y={ROW_Y(i)} width={580} height={76} rx={16} fill="var(--secondary)" stroke="var(--border)" strokeWidth={1.5} />
+            {f.ran ? null : <rect x={70} y={ROW_Y(i)} width={580} height={76} rx={16} fill="none" stroke={RED} strokeWidth={3} className="aa-gaps-mark" />}
+            <text x={98} y={MID(i) + 9} fill="var(--foreground)" fontSize={25} fontFamily={MONO}>
+              {f.name}
+            </text>
+            <Mark x={606} y={MID(i)} ran={f.ran} />
+          </g>
+        ))}
+        <text x={70} y={500} fill="var(--foreground)" fontSize={26}>
+          <tspan fill={RED} fontWeight={800}>
+            1 of 4
+          </tspan>
+          <tspan dx={10}>ran in your tests</tspan>
+        </text>
+
+        <g className="aa-gaps-new" style={{ animationDelay: `${ADD_AT}s` }}>
+          <text x={820} y={62} fill="var(--muted-foreground)" fontSize={24} fontWeight={700}>
+            TESTS THE AGENT ADDS
+          </text>
+          <Test y={227} name="test_busy_thermostat" what="a busy thermostat" />
+          <path d={`M 820 265 H 742 M 742 ${MID(1)} V ${MID(2)} M 742 ${MID(1)} H 676 M 742 ${MID(2)} H 676`} fill="none" stroke={GREEN} strokeWidth={3.5} />
+          <Head y={MID(1)} />
+          <Head y={MID(2)} />
+        </g>
+        <g className="aa-gaps-new" style={{ animationDelay: `${ADD_AT + 0.6}s` }}>
+          <Test y={ROW_Y(3)} name="test_slow_reply" what="a slow reply" />
+          <path d={`M 820 ${MID(3)} H 676`} fill="none" stroke={GREEN} strokeWidth={3.5} />
+          <Head y={MID(3)} />
+        </g>
+        <text x={820} y={500} fill="var(--foreground)" fontSize={26} className="aa-gaps-new" style={{ animationDelay: `${ADD_AT + 1.3}s` }}>
+          <tspan fill={GREEN} fontWeight={800}>
+            4 of 4
+          </tspan>
+          <tspan dx={10}>with the new tests</tspan>
+        </text>
       </svg>
     </div>
   );

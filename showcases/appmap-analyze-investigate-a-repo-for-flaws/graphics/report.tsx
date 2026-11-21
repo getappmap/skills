@@ -5,7 +5,7 @@
 const MONO = "ui-monospace, Menlo, monospace";
 
 const FINDINGS = [
-  { color: "#f87171", text: "A busy thermostat gets 4,309 requests in 5 seconds, with no wait", evidence: "count" },
+  { color: "#f87171", text: "The retry loop never retries: it replays one cached reply", evidence: "count" },
   { color: "#fbbf24", text: "A timeout now answers 200 OK, where main answered 504", evidence: "base and head differ" },
   { color: "#4ade80", text: "Setting a target runs the same database query 3 times", evidence: "count" },
 ];

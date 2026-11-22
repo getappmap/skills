@@ -2,11 +2,17 @@ meta:
   title: /appmap-analyze - Investigate a repo for flaws
   description: "The appmap-analyze skill finds bugs by running your code: your AI agent records AppMap traces of your tests, writes the tests that are missing, and reports each problem with the trace that proves it."
   notes: |-
-    Template: feature explainer, made for the 4:3 embed. The target length is 75 s, not the template's 45 s, because there are ten scenes. It opens with a title card, which the template doesn't have. No voiceover, so timing comes from the captions.
+    Template: feature explainer, made for the 4:3 embed. It has no target length: it is a YouTube video, where a longer running time is fine, so an idea gets its own slide instead of being packed in. A scene may run up to 14 s. It opens with a title card, which the template doesn't have.
+
+    What the video is about: analyzing a code change. The user (2026-11-22) finds this the most compelling way to use the skill, so every slide follows one branch: what it changed, which changes the tests cover, the tests the agent adds, the base compared with the head, and the report. The skill can also analyze a whole project or one component; the video leaves that out on purpose. Keep new slides and lines about a change (a branch, a commit, a pull request), not about a whole project.
+
+    How the opening is built: the title card says what the skill is. Then two slides set up one example before the skill is shown at work. The first (example) says what the example app is and what the branch adds. The second (hook) shows the bug and that reading the code doesn't reveal it. The first line of the next slide (ask) turns the viewer from the example to the skill. Keep those three steps apart; packed into one slide, the example made no sense to a first-time viewer.
+
+    Voiceover: AWS Polly reads the captions (voice Matthew, generative engine), and the studio sets each caption's length from the spoken clip. The AWS profile comes from aws_profile in the library's showcase_settings.yaml. Whether the captions are also drawn on screen in the 4:3 view is the embedCaptions setting, which the user switches in the studio. Six graphics time a part to the start of a later caption: example.tsx (NEW_AT), hook.tsx (RUN_AT, the third caption), ask.tsx (CARDS_AT), gaps.tsx (GAP_AT and ADD_AT, the second and third captions), compare.tsx (the mark and the one-line difference, the third caption) and finding.tsx (the mark and labels). If a first caption on one of those scenes changes, its spoken length changes, so change the time in the graphic to match. The voice reads a caption exactly as written: avoid 'records' as a verb, which it says like the noun.
 
     The skill works with any AI agent that runs skills, not only Claude. Slides and captions say 'your AI agent' or 'the agent', and no picture is styled as one agent's product.
 
-    Captions are written the way a person would say them aloud: whole sentences, with 'it' and 'you', and words like 'first', 'then' and 'here' to join them.
+    Captions are written the way a person would say them aloud: whole sentences that name who is acting ('the agent', 'the skill'), with words like 'first', 'then' and 'here' to join them.
 
     What the skill does: you point it at a project, a branch or a component, and it asks 'what is wrong with this code?'. It needs no baseline and no AppMap setup. The agent finds the functions the tests never called, and writes tests for the error cases. A trace of a test includes the web requests that come in, the requests the code sends out, and its database queries. The agent records a trace of every test and searches the traces. For a branch it also records the same tests on the base and on the head and compares the traces. It runs each finding again with recording off, to be sure the recording didn't cause it, and writes a report with the findings first. The skill is in beta.
 
@@ -14,56 +20,72 @@ meta:
 
     One thing the video simplifies: in the skill, the agent records your own tests first, and those traces are how it finds the functions that were never called. The video shows finding the gaps before recording.
 
-    The one example, used only as supporting pictures: a made-up thermostat service, a small web app with a database that sends commands to thermostats over HTTP, and a branch of it called retry-on-busy. When a thermostat answers 'busy', the service's retry loop looks like it asks the thermostat again, but it never does: it sends one request, then reads the same saved reply 4,309 times in 1 second, until it times out. On the branch, a timeout answers 200 where the base answered 504. Nothing here is a trace of a real app; every picture is a drawn graphic, not a screenshot.
+    The one example, used only as supporting pictures: a made-up app that controls one building's heating: a small web app with a database that sends commands to thermostats. It has always reached them by cable. A branch of it called network-thermostats adds a second way, over the network (HTTP), and reuses the retry loop that was written for the cable. Over the cable, each read brings new data, so reading again is a real retry. Over the network, each read returns the one response the app already has. So when a thermostat answers 'busy', the retry loop looks like it asks the thermostat again, but it never does: it sends one request, then reads the same saved reply 4,309 times in 1 second, until it times out. On the branch, a timeout answers 200 where the base answered 504. Nothing here is a trace of a real app; every picture is a drawn graphic, not a screenshot.
 
-    Where the loop example comes from: finding 1 of a real appmap-analyze report on the endaq-device project (https://github.com/land-of-apps/endaq-device/blob/gateway-analysis/appmap-analysis/REPORT.md). There, a busy gateway got one HTTP request, and the caller then decoded the same reply 4,309 times in 1 second with nothing sent in between. The thermostat service keeps that bug as it was found, with simpler names.
+    Where the loop example comes from: finding 1 of a real appmap-analyze report on the endaq-device project (https://github.com/land-of-apps/endaq-device/blob/gateway-analysis/appmap-analysis/REPORT.md). There, a busy gateway got one HTTP request, and the caller then decoded the same reply 4,309 times in 1 second with nothing sent in between. The heating app keeps that bug as it was found, with simpler names: there, the library was written for recorders on a USB cable, and the branch added a way to reach them through an HTTP gateway, which inherited the loop.
   loop: true
   view: embed
   template: feature-explainer
-  sceneMaxMs: 8000
-  targetMs: 75000
+  sceneMaxMs: 14000
+  voiceover: { voice: Matthew, engine: generative }
+  embedCaptions: true
+  soundtrack: { src: voiceover, volume: 1, sync: true }
 
 scenes:
   - id: title
-    theme: statement
+    theme: console
     eyebrow: Title
-    title: "/appmap-analyze: Investigate a repo for flaws"
-    note: "A title card: the skill's name under the AppMap logo, so the viewer knows what the video is about before the background starts."
-    captions: []
+    note: "Graphic title.tsx: a title card, the AppMap logo over the skill's name. It is a drawn graphic on a console slide with no title, not a statement slide, because a statement slide always draws its spoken lines under the title in the 4:3 view. Its two spoken lines introduce the video: what the skill is, and that it works by running your code and analyzing traces. Every later scene relies on this introduction, so keep it if the script changes."
+    captions: [ { text: AppMap Analyze is a skill for your AI agent., durationMs: 3868 }, { text: "It finds bugs by running your code, recording and analyzing traces.", durationMs: 4828 } ]
     media:
-      kind: image
-      asset: appmap-mark
-      alt: "AppMap logo: a white A on a pink circle"
-      frame: mark
+      kind: graphic
+      graphic: title
+      alt: "The AppMap logo, a white A on a pink circle, over the skill's name: /appmap-analyze, investigate a repo for flaws"
+      frame: full
+  - id: example
+    theme: console
+    eyebrow: The example
+    title: "The example: a building's heating app"
+    note: "Graphic example.tsx: the example app and the change the branch makes, before the bug is shown. From the first frame: the heating app, and the way it has always reached a thermostat, by cable. When the voice says 'A new branch', partway through the second caption (8 s), the new way comes in, in the theme's main color: over the network, marked 'NEW ON THIS BRANCH'. If either caption's wording changes, change NEW_AT in the graphic to match. This mirrors the real case the example comes from: code written for one kind of connection, reused for a new one."
+    captions:
+      - text: "Here's an example: an app that controls a building's heating."
+        durationMs: 3844
+      - text: The original code controlled thermostats over physical cable connections. A new branch lets it reach thermostats over the network.
+        durationMs: 7444
+    media:
+      kind: graphic
+      graphic: example
+      alt: A heating app for one building, with two ways to reach a thermostat. One is by cable. The other is over the network, and is marked as new on this branch
+      frame: full
   - id: hook
     theme: console
     eyebrow: Why runtime data
     title: Analyzing code with runtime data finds problems that may otherwise be missed
-    note: "Graphic hook.tsx: the advantage of runtime data, shown on one loop as one sequence diagram. Two lifelines, service and thermostat: one request out, 'busy' back. Under that, a loop frame ('loop while reply.busy') holds a call the service makes to itself, read_reply(), and a dashed arrow to the thermostat, because the loop looks like it asks again. Beside the frame: 'EXPECTED ~3x'. All of that is on screen from the first frame. At 4 s, when the second caption starts, the dashed arrow is crossed out in red and 'ACTUAL 4,309x' comes in. If the first caption's length changes, change RUN_AT in the graphic to match. The same number comes back on the finding slide."
-    captions: [ { text: This loop looks like it asks the thermostat again. }, { text: "Run it, and it only ever asks once." } ]
+    note: "Graphic hook.tsx: the bug, and why reading the code doesn't show it. The slide before this one (example) has already said that the branch adds a way to reach thermostats over the network. Three spoken lines: the branch reuses a retry loop written for the cable; reading the code, it looks right; a trace shows it reads the same cached response over and over. On screen: two lifelines, app and thermostat: one request out, 'busy' back. Under that, a loop frame ('loop while reply.busy') holds a call the app makes to itself, read_reply(), and a dashed arrow to the thermostat, because the loop looks like it asks again. Beside the frame: 'EXPECTED ~3x'. All of that is on screen from the first frame. When the third caption starts, the dashed arrow is crossed out in red and 'ACTUAL 4,309x' comes in. If the first or second caption's length changes, change RUN_AT in the graphic to match. The same number comes back on the finding slide."
+    captions: [ { text: The branch reuses a retry loop that was written for the cable., durationMs: 3916 }, { text: "Reading the code, the retry looks correct.", durationMs: 3100 }, { text: "But a trace shows that it just reads the same cached response over and over again.", durationMs: 5116 } ]
     media:
       kind: graphic
       graphic: hook
-      alt: "A sequence diagram of a service and a thermostat. The service sends one request and gets 'busy' back. Then a loop, 'while reply.busy', calls read_reply() on the service itself; a dashed arrow from the loop to the thermostat is crossed out in red. Beside the loop: expected about 3 times, actual 4,309 times"
+      alt: "A sequence diagram of the app and a thermostat. The app sends one request and gets 'busy' back. Then a loop, 'while reply.busy', calls read_reply() on the app itself; a dashed arrow from the loop to the thermostat is crossed out in red. Beside the loop: expected about 3 times, actual 4,309 times"
       frame: full
 
   - id: ask
     theme: console
     eyebrow: How to use it
-    title: Analyze a project, branch, or component
-    note: "Graphic ask.tsx: a drawn agent prompt, not styled as any one agent's product, with '/appmap-analyze the retry-on-busy branch' typed in. Under it, the three things you can point it at; the branch is marked as this video's example. The three cards come in after 1 s."
-    captions: [ { text: "Point it at a branch, a component, or a project." }, { text: There's nothing to set up first. } ]
+    title: Analyze a branch, commit, or pull request
+    note: "Graphic ask.tsx: a drawn agent prompt, not styled as any one agent's product, with '/appmap-analyze the network-thermostats branch' typed in. Under it, the three kinds of code change you can point it at: a branch, a commit, a pull request. The branch is marked as this video's example. The first caption is the turn from the example to the skill: it tells the viewer the rest of the video is about how the skill finds problems like the one just shown. The three cards come in at 3.6 s, when the second caption starts. If the first caption's length changes, change CARDS_AT in the graphic to match."
+    captions: [ { text: "Here's how to use AppMap to find problems like this one.", durationMs: 3556 }, { text: "Start by asking your agent to use the /appmap-analyze skill on a branch, commit, or pull request.", durationMs: 6868 } ]
     media:
       kind: graphic
       graphic: ask
-      alt: "A prompt with the request '/appmap-analyze the retry-on-busy branch', above three cards: a branch, a component, a project"
+      alt: "A prompt with the request '/appmap-analyze the network-thermostats branch', above three cards: a branch, a commit, a pull request"
       frame: full
   - id: gaps
     theme: console
     eyebrow: What the agent does
     title: The agent adds essential integration tests
-    note: "Graphic gaps.tsx: how the agent decides which tests are missing. The question is whether your tests run what this branch changed, not how often a function is called. Left, from the first frame: the four functions the retry-on-busy branch changed, each with a tick (ran in a test) or a cross (never ran), and the total, '1 of 4 ran in your tests'. The three rows with a cross get a red outline at 1.5 s. Right, at 4.1 s, when the second caption starts: the two tests the agent adds, each named for the behavior it drives. test_busy_thermostat reaches two of the functions, test_slow_reply the third. Then the total, '4 of 4 with the new tests'. If the first caption's length changes, change ADD_AT in the graphic to match."
-    captions: [ { text: "First, it identifies code that is changed but untested." }, { text: Then it adds integration test coverage. } ]
+    note: "Graphic gaps.tsx: how the agent decides which tests are missing. The question is whether your tests run what this branch changed, not how often a function is called. Three spoken lines: the agent finds and runs the tests that cover the changes; it finds the changes no test covers; it writes new tests for them. Left, from the first frame: the four functions the network-thermostats branch changed, each with a tick (ran in a test) or a cross (never ran), and the total, '1 of 4 ran in your tests'. When the second caption starts (5.2 s), the three rows with a cross get a red outline. Right, when the third caption starts (9.6 s): the two tests the agent adds, each named for the behavior it drives. test_busy_thermostat reaches two of the functions, test_slow_reply the third. Then the total, '4 of 4 with the new tests'. If the first or second caption's length changes, change GAP_AT and ADD_AT in the graphic to match."
+    captions: [ { text: "The agent starts by identifying and running integration tests that cover the code changes.", durationMs: 5236 }, { text: "Then it identifies code changes that aren't covered by integration tests", durationMs: 4348 }, { text: and it synthesizes new tests accordingly., durationMs: 3004 } ]
     media:
       kind: graphic
       graphic: gaps
@@ -75,8 +97,10 @@ scenes:
     title: "Integration tests cover the whole flow: requests, I/O, code, and database queries"
     note: "Graphic flow.tsx: what one new test covers. The trace of test_busy_thermostat, step by step, each labelled with its kind: the web request that comes in, a database query, the service's own code, the request it sends out to the thermostat, and another database query. Steps 3 to 5 come in one by one."
     captions:
-      - text: Each new test runs a whole flow.
-      - text: Its trace picks up every web request and every query.
+      - text: Each integration test runs a whole flow through the app.
+        durationMs: 3508
+      - text: AppMap captures every web request, function call, and database query.
+        durationMs: 5116
     media:
       kind: graphic
       graphic: flow
@@ -88,7 +112,7 @@ scenes:
     eyebrow: What the agent does
     title: It runs every test and records a trace of each one
     note: "Graphic work.tsx: the test run as the agent reports it. Five tests, each with a trace; the two new ones are labelled. Both new tests fail, which makes each a finding (findings 1 and 2 in the report). Rows 3 to 5 come in one by one."
-    captions: [ { text: Then it runs all of the tests. }, { text: "If a generated test fails, that's a finding." } ]
+    captions: [ { text: "The agent runs the tests that cover the code changes, recording a trace of each one.", durationMs: 5116 }, { text: "If a new test fails, that's a finding.", durationMs: 2980 } ]
     media:
       kind: graphic
       graphic: work
@@ -97,9 +121,9 @@ scenes:
   - id: compare
     theme: console
     eyebrow: What the agent does
-    title: For a branch, it runs the same tests on the base and the head, and compares the traces
-    note: "Graphic compare.tsx: why comparing traces is powerful. One test, a slow reply, on the base (main) and on the head (retry-on-busy). The first three steps match. The last differs: the base raises Timeout and answers 504, the head returns False and answers 200. The head column comes in at 1.5 s, the mark at 3 s, and the one-line difference at 4.2 s. Only for a branch: a whole project has no base."
-    captions: [ { text: "When analyzing a branch, each test is run on both the base and head revisions." }, { text: "Here, a return value has changed." } ]
+    title: It runs the same tests on the base and the head, and compares the traces
+    note: "Graphic compare.tsx: why comparing traces is powerful. One test, a slow reply, on the base (main) and on the head (network-thermostats). The first three steps match. The last differs: the base raises Timeout and answers 504, the head returns False and answers 200. The head column is on screen from the first frame, because the viewer has already seen the tests run on the branch. The base column comes in at 0.8 s, as the first caption says the agent also runs each test on the base. The mark comes in at 7.5 s, when the third caption starts, and the one-line difference at 8.3 s. If the first or second caption's length changes, change those two times in the graphic to match."
+    captions: [ { text: "The agent also runs each test on the base revision.", durationMs: 3484 }, { text: "That way, the \"before\" and \"after\" code behavior can be compared.", durationMs: 4036 }, { text: "Here, the traces show a changed return value.", durationMs: 3436 } ]
     media:
       kind: graphic
       graphic: compare
@@ -111,7 +135,7 @@ scenes:
     eyebrow: What you get
     title: You get a report that lists the findings first
     note: "Graphic report.tsx: the report, drawn small. Three findings with red, amber and green markers and the kind of evidence each has, then one line with the totals. Findings 2 and 3 and the totals come in one by one."
-    captions: [ { text: "Problems are summarized in a report." }, { text: The most important issues are presented first. } ]
+    captions: [ { text: The agent writes up all the problems it found in a findings report., durationMs: 3988 }, { text: The most serious ones come first., durationMs: 2452 } ]
     media:
       kind: graphic
       graphic: report
@@ -122,8 +146,8 @@ scenes:
     theme: console
     eyebrow: What you get
     title: Each finding shows the trace that proves it
-    note: "Graphic finding.tsx: finding 1 from the report, drawn large, with the trace excerpt under it: one web request in, one send, one request out to the thermostat, then read_reply called 4,309 times. At 2 s the line '4309x' is marked, and two labels come in: 'the only request sent' and 'the cached reply, not a new request'. The point: each pass of the loop looks like a retry, but it only replays the reply the service already has, and only the trace shows that."
-    captions: [ { text: Each finding is presented with the runtime evidence that revealed it. } ]
+    note: "Graphic finding.tsx: finding 1 from the report, drawn large, with the trace excerpt under it: one web request in, one send, one request out to the thermostat, then read_reply called 4,309 times. At 3.9 s, when the second caption starts, the line '4309x' is marked, and two labels come in: 'the only request sent' and 'the cached reply, not a new request'. If the first caption's length changes, change that time in the graphic to match. The point: each pass of the loop looks like a retry, but it only replays the reply the service already has, and only the trace shows that."
+    captions: [ { text: Each finding comes with an AppMap trace that demonstrates it., durationMs: 3916 }, { text: "Here: one live request, then the same cached response read over and over.", durationMs: 5668 } ]
     media:
       kind: graphic
       graphic: finding
@@ -135,7 +159,7 @@ scenes:
     eyebrow: Close
     title: Get the appmap-analyze skill
     note: "Graphic end.tsx: the end card. GitHub's logo and the repository's name, getappmap/skills, drawn large so a viewer of the video file can read it and type it. Under it, a line that the skill works with any AI agent. It doesn't say 'beta', because the video will outlive that. It is a picture, not a link: the studio's own GitHub button can only say 'View on GitHub'."
-    captions: [ { text: You'll find the skill on GitHub. } ]
+    captions: [ { text: Install the AppMap Analyze skill to get started., durationMs: 5272 } ]
     media:
       kind: graphic
       graphic: end

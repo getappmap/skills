@@ -22,7 +22,7 @@ export default function Report() {
         <text x={106} y={80} fill="var(--foreground)" fontSize={32} fontWeight={700}>
           Runtime analysis
           <tspan dx={16} fill="var(--muted-foreground)" fontSize={24} fontWeight={400} fontFamily={MONO}>
-            retry-on-busy, compared with main
+            network-thermostats, compared with main
           </tspan>
         </text>
         <line x1={106} y1={104} x2={1174} y2={104} stroke="var(--border)" strokeWidth={1.5} />

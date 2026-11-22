@@ -1,16 +1,17 @@
 /* How the agent decides which tests are missing. The question is not how
  * often a function is called, but whether your tests run what this branch
- * changed. Left, from the first frame: the four functions the retry-on-busy
+ * changed. Left, from the first frame: the four functions the network-thermostats
  * branch changed in the made-up thermostat service, each with a tick (ran in
  * a test) or a cross (never ran), and the total, "1 of 4". The three rows
- * with a cross get a red outline at 1.5 s. Right, when the second caption
- * starts: the two tests the agent adds, each named for the behavior it
+ * with a cross get a red outline when the second caption starts. Right, when
+ * the third caption starts: the two tests the agent adds, each named for the behavior it
  * drives. One test reaches two of the functions. Then the total with the
  * new tests, "4 of 4". */
 const MONO = "ui-monospace, Menlo, monospace";
 const RED = "#f87171";
 const GREEN = "#4ade80";
-const ADD_AT = 4.1; // seconds: when the second caption starts
+const GAP_AT = 5.2; // seconds: when the second caption starts
+const ADD_AT = 9.6; // seconds: when the third caption starts
 
 const FUNCS = [
   { name: "Transport.send", ran: true },
@@ -59,7 +60,7 @@ export default function Gaps() {
       <style>{`
         @keyframes aa-gaps-fade { from { opacity: 0; } to { opacity: 1; } }
         @keyframes aa-gaps-in { from { opacity: 0; transform: translateX(16px); } to { opacity: 1; transform: none; } }
-        .aa-gaps-mark { animation: aa-gaps-fade 0.5s ease-out 1.5s both; }
+        .aa-gaps-mark { animation: aa-gaps-fade 0.5s ease-out ${GAP_AT}s both; }
         .aa-gaps-new { animation: aa-gaps-in 0.5s ease-out both; }
       `}</style>
       <svg viewBox="0 0 1280 560" style={{ width: "100%", height: "74%", fontFamily: "var(--font-body)" }} preserveAspectRatio="xMidYMid meet">

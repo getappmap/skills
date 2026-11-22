@@ -2,8 +2,8 @@
  * it: one web request in, one send, one request out to the thermostat, then
  * the same cached reply replayed 4,309 times. The finding and the excerpt are on
  * screen from the first frame; the mark round the "4309x" line and the two
- * labels on the right come in at 2 s. Made-up example, in the form the skill
- * prints. */
+ * labels on the right come in at 3.9 s, when the second caption starts.
+ * Made-up example, in the form the skill prints. */
 const MONO = "ui-monospace, Menlo, monospace";
 const RED = "#f87171";
 
@@ -24,7 +24,7 @@ export default function Finding() {
     <div className="h-full w-full" style={{ background: "var(--card)" }}>
       <style>{`
         @keyframes aa-find-fade { from { opacity: 0; } to { opacity: 1; } }
-        .aa-find-mark { animation: aa-find-fade 0.5s ease-out 2s both; }
+        .aa-find-mark { animation: aa-find-fade 0.5s ease-out 3.9s both; }
       `}</style>
       <svg viewBox="0 0 1280 560" style={{ width: "100%", height: "74%", fontFamily: "var(--font-body)" }} preserveAspectRatio="xMidYMid meet">
         <circle cx={92} cy={62} r={18} fill={RED} />

@@ -1,10 +1,12 @@
 /* Why comparing traces is powerful: the trace of one test, a slow reply, on
- * the base (main) and on the head (the retry-on-busy branch) of the made-up
- * thermostat service. The first three steps match. The last differs: the
+ * the base (main) and on the head (the network-thermostats branch) of the made-up
+ * heating app. The first three steps match. The last differs: the
  * base raises Timeout and answers 504, the head returns False and answers
- * 200 OK. The base column is on screen from the first frame. The head column
- * comes in at 1.5 s, the mark on the last step at 3 s, and the one-line
- * difference at 4.2 s. */
+ * 200 OK. The head column is on screen from the first frame, because the
+ * viewer has already seen the tests run on the branch. The base column
+ * comes in at 0.8 s, as the first caption says the agent also runs each test
+ * on the base. The mark on the last step comes in at 7.5 s, when the third
+ * caption starts, and the one-line difference at 8.3 s. */
 const MONO = "ui-monospace, Menlo, monospace";
 const AMBER = "#fbbf24";
 
@@ -38,15 +40,15 @@ export default function Compare() {
     <div className="h-full w-full" style={{ background: "var(--card)" }}>
       <style>{`
         @keyframes aa-cmp-fade { from { opacity: 0; } to { opacity: 1; } }
-        .aa-cmp-head { animation: aa-cmp-fade 0.6s ease-out 1.5s both; }
-        .aa-cmp-mark { animation: aa-cmp-fade 0.5s ease-out 3s both; }
-        .aa-cmp-line { animation: aa-cmp-fade 0.6s ease-out 4.2s both; }
+        .aa-cmp-base { animation: aa-cmp-fade 0.6s ease-out 0.8s both; }
+        .aa-cmp-mark { animation: aa-cmp-fade 0.5s ease-out 7.5s both; }
+        .aa-cmp-line { animation: aa-cmp-fade 0.6s ease-out 8.3s both; }
       `}</style>
       <svg viewBox="0 0 1280 560" style={{ width: "100%", height: "74%", fontFamily: "var(--font-body)" }} preserveAspectRatio="xMidYMid meet">
-        <Column x={70} label="Base" rev="main" last="raises Timeout, answers 504" />
-        <g className="aa-cmp-head">
-          <Column x={670} label="Head" rev="retry-on-busy" last="returns False, answers 200" />
+        <g className="aa-cmp-base">
+          <Column x={70} label="Base" rev="main" last="raises Timeout, answers 504" />
         </g>
+        <Column x={670} label="Head" rev="network-thermostats" last="returns False, answers 200" />
         <g className="aa-cmp-line">
           <rect x={70} y={412} width={1140} height={104} rx={18} fill="var(--secondary)" stroke={AMBER} strokeWidth={2} />
           <text x={100} y={452} fill="var(--muted-foreground)" fontSize={22}>

@@ -1,0 +1,1503 @@
+{
+ "source": "AWS Polly generative Matthew, built by build_voiceover: one segment per caption window; word times from whisper.cpp hearing each caption's clip, fitted to where the clip is voiced; spelling from the captions",
+ "segments": [
+  {
+   "text": "AppMap Analyze is a skill for your AI agent.",
+   "startMs": 0,
+   "endMs": 3868,
+   "words": [
+    {
+     "text": "AppMap",
+     "startMs": 343,
+     "endMs": 781
+    },
+    {
+     "text": "Analyze",
+     "startMs": 781,
+     "endMs": 1393
+    },
+    {
+     "text": "is",
+     "startMs": 1393,
+     "endMs": 1520
+    },
+    {
+     "text": "a",
+     "startMs": 1598,
+     "endMs": 1656
+    },
+    {
+     "text": "skill",
+     "startMs": 1656,
+     "endMs": 2094
+    },
+    {
+     "text": "for",
+     "startMs": 2094,
+     "endMs": 2356
+    },
+    {
+     "text": "your",
+     "startMs": 2356,
+     "endMs": 2707
+    },
+    {
+     "text": "AI",
+     "startMs": 2707,
+     "endMs": 2882
+    },
+    {
+     "text": "agent",
+     "startMs": 2882,
+     "endMs": 3329
+    }
+   ]
+  },
+  {
+   "text": "It finds bugs by running your code, recording and analyzing traces.",
+   "startMs": 3868,
+   "endMs": 8696,
+   "words": [
+    {
+     "text": "It",
+     "startMs": 4215,
+     "endMs": 4255
+    },
+    {
+     "text": "finds",
+     "startMs": 4255,
+     "endMs": 4596
+    },
+    {
+     "text": "bugs",
+     "startMs": 4596,
+     "endMs": 4867
+    },
+    {
+     "text": "by",
+     "startMs": 4867,
+     "endMs": 4997
+    },
+    {
+     "text": "running",
+     "startMs": 4997,
+     "endMs": 5478
+    },
+    {
+     "text": "your",
+     "startMs": 5478,
+     "endMs": 5609
+    },
+    {
+     "text": "code",
+     "startMs": 5749,
+     "endMs": 6050
+    },
+    {
+     "text": "recording",
+     "startMs": 6310,
+     "endMs": 6832
+    },
+    {
+     "text": "and",
+     "startMs": 6982,
+     "endMs": 7062
+    },
+    {
+     "text": "analyzing",
+     "startMs": 7132,
+     "endMs": 7694
+    },
+    {
+     "text": "traces",
+     "startMs": 7694,
+     "endMs": 8165
+    }
+   ]
+  },
+  {
+   "text": "Here's an example: an app that controls a building's heating.",
+   "startMs": 8696,
+   "endMs": 12540,
+   "words": [
+    {
+     "text": "Here's",
+     "startMs": 9051,
+     "endMs": 9383
+    },
+    {
+     "text": "an",
+     "startMs": 9383,
+     "endMs": 9520
+    },
+    {
+     "text": "example",
+     "startMs": 9520,
+     "endMs": 10106
+    },
+    {
+     "text": "an",
+     "startMs": 10174,
+     "endMs": 10213
+    },
+    {
+     "text": "app",
+     "startMs": 10213,
+     "endMs": 10370
+    },
+    {
+     "text": "that",
+     "startMs": 10370,
+     "endMs": 10477
+    },
+    {
+     "text": "controls",
+     "startMs": 10585,
+     "endMs": 10995
+    },
+    {
+     "text": "a",
+     "startMs": 10995,
+     "endMs": 11044
+    },
+    {
+     "text": "building's",
+     "startMs": 11044,
+     "endMs": 11561
+    },
+    {
+     "text": "heating",
+     "startMs": 11561,
+     "endMs": 12001
+    }
+   ]
+  },
+  {
+   "text": "The original code controlled thermostats over physical cable connections. A new branch lets it reach thermostats over the network.",
+   "startMs": 12540,
+   "endMs": 19984,
+   "words": [
+    {
+     "text": "The",
+     "startMs": 12887,
+     "endMs": 12956
+    },
+    {
+     "text": "original",
+     "startMs": 12956,
+     "endMs": 13407
+    },
+    {
+     "text": "code",
+     "startMs": 13407,
+     "endMs": 13632
+    },
+    {
+     "text": "controlled",
+     "startMs": 13632,
+     "endMs": 14192
+    },
+    {
+     "text": "thermostats",
+     "startMs": 14192,
+     "endMs": 14800
+    },
+    {
+     "text": "over",
+     "startMs": 14829,
+     "endMs": 15065
+    },
+    {
+     "text": "physical",
+     "startMs": 15065,
+     "endMs": 15516
+    },
+    {
+     "text": "cable",
+     "startMs": 15575,
+     "endMs": 15879
+    },
+    {
+     "text": "connections",
+     "startMs": 15879,
+     "endMs": 16614
+    },
+    {
+     "text": "A",
+     "startMs": 16663,
+     "endMs": 16663
+    },
+    {
+     "text": "new",
+     "startMs": 16712,
+     "endMs": 16830
+    },
+    {
+     "text": "branch",
+     "startMs": 16830,
+     "endMs": 17174
+    },
+    {
+     "text": "lets",
+     "startMs": 17174,
+     "endMs": 17399
+    },
+    {
+     "text": "it",
+     "startMs": 17399,
+     "endMs": 17507
+    },
+    {
+     "text": "reach",
+     "startMs": 17507,
+     "endMs": 17791
+    },
+    {
+     "text": "thermostats",
+     "startMs": 17791,
+     "endMs": 18390
+    },
+    {
+     "text": "over",
+     "startMs": 18449,
+     "endMs": 18625
+    },
+    {
+     "text": "the",
+     "startMs": 18655,
+     "endMs": 18802
+    },
+    {
+     "text": "network",
+     "startMs": 18802,
+     "endMs": 19459
+    }
+   ]
+  },
+  {
+   "text": "The branch reuses a retry loop that was written for the cable.",
+   "startMs": 19984,
+   "endMs": 23900,
+   "words": [
+    {
+     "text": "The",
+     "startMs": 20331,
+     "endMs": 20457
+    },
+    {
+     "text": "branch",
+     "startMs": 20487,
+     "endMs": 20925
+    },
+    {
+     "text": "reuses",
+     "startMs": 20925,
+     "endMs": 21372
+    },
+    {
+     "text": "a",
+     "startMs": 21382,
+     "endMs": 21460
+    },
+    {
+     "text": "retry",
+     "startMs": 21460,
+     "endMs": 21839
+    },
+    {
+     "text": "loop",
+     "startMs": 21839,
+     "endMs": 22082
+    },
+    {
+     "text": "that",
+     "startMs": 22199,
+     "endMs": 22365
+    },
+    {
+     "text": "was",
+     "startMs": 22365,
+     "endMs": 22491
+    },
+    {
+     "text": "written",
+     "startMs": 22501,
+     "endMs": 22822
+    },
+    {
+     "text": "for",
+     "startMs": 22822,
+     "endMs": 22948
+    },
+    {
+     "text": "the",
+     "startMs": 22997,
+     "endMs": 23094
+    },
+    {
+     "text": "cable",
+     "startMs": 23094,
+     "endMs": 23357
+    }
+   ]
+  },
+  {
+   "text": "Reading the code, the retry looks correct.",
+   "startMs": 23900,
+   "endMs": 27000,
+   "words": [
+    {
+     "text": "Reading",
+     "startMs": 24249,
+     "endMs": 24586
+    },
+    {
+     "text": "the",
+     "startMs": 24644,
+     "endMs": 24827
+    },
+    {
+     "text": "code",
+     "startMs": 24827,
+     "endMs": 25232
+    },
+    {
+     "text": "the",
+     "startMs": 25232,
+     "endMs": 25434
+    },
+    {
+     "text": "retry",
+     "startMs": 25434,
+     "endMs": 25771
+    },
+    {
+     "text": "looks",
+     "startMs": 25771,
+     "endMs": 26108
+    },
+    {
+     "text": "correct",
+     "startMs": 26108,
+     "endMs": 26455
+    }
+   ]
+  },
+  {
+   "text": "But a trace shows that it just reads the same cached response over and over again.",
+   "startMs": 27000,
+   "endMs": 32116,
+   "words": [
+    {
+     "text": "But",
+     "startMs": 27351,
+     "endMs": 27439
+    },
+    {
+     "text": "a",
+     "startMs": 27439,
+     "endMs": 27498
+    },
+    {
+     "text": "trace",
+     "startMs": 27498,
+     "endMs": 27802
+    },
+    {
+     "text": "shows",
+     "startMs": 27802,
+     "endMs": 28105
+    },
+    {
+     "text": "that",
+     "startMs": 28105,
+     "endMs": 28350
+    },
+    {
+     "text": "it",
+     "startMs": 28350,
+     "endMs": 28468
+    },
+    {
+     "text": "just",
+     "startMs": 28468,
+     "endMs": 28713
+    },
+    {
+     "text": "reads",
+     "startMs": 28713,
+     "endMs": 29026
+    },
+    {
+     "text": "the",
+     "startMs": 29104,
+     "endMs": 29242
+    },
+    {
+     "text": "same",
+     "startMs": 29242,
+     "endMs": 29486
+    },
+    {
+     "text": "cached",
+     "startMs": 29486,
+     "endMs": 29800
+    },
+    {
+     "text": "response",
+     "startMs": 29898,
+     "endMs": 30427
+    },
+    {
+     "text": "over",
+     "startMs": 30525,
+     "endMs": 30750
+    },
+    {
+     "text": "and",
+     "startMs": 30750,
+     "endMs": 30946
+    },
+    {
+     "text": "over",
+     "startMs": 30946,
+     "endMs": 31210
+    },
+    {
+     "text": "again",
+     "startMs": 31210,
+     "endMs": 31563
+    }
+   ]
+  },
+  {
+   "text": "Here's how to use AppMap to find problems like this one.",
+   "startMs": 32116,
+   "endMs": 35672,
+   "words": [
+    {
+     "text": "Here's",
+     "startMs": 32476,
+     "endMs": 32727
+    },
+    {
+     "text": "how",
+     "startMs": 32727,
+     "endMs": 32920
+    },
+    {
+     "text": "to",
+     "startMs": 32920,
+     "endMs": 33045
+    },
+    {
+     "text": "use",
+     "startMs": 33045,
+     "endMs": 33238
+    },
+    {
+     "text": "AppMap",
+     "startMs": 33238,
+     "endMs": 33557
+    },
+    {
+     "text": "to",
+     "startMs": 33644,
+     "endMs": 33740
+    },
+    {
+     "text": "find",
+     "startMs": 33740,
+     "endMs": 33991
+    },
+    {
+     "text": "problems",
+     "startMs": 33991,
+     "endMs": 34503
+    },
+    {
+     "text": "like",
+     "startMs": 34503,
+     "endMs": 34754
+    },
+    {
+     "text": "this",
+     "startMs": 34754,
+     "endMs": 34956
+    },
+    {
+     "text": "one",
+     "startMs": 34995,
+     "endMs": 35101
+    }
+   ]
+  },
+  {
+   "text": "Start by asking your agent to use the /appmap-analyze skill on a branch, commit, or pull request.",
+   "startMs": 35672,
+   "endMs": 42540,
+   "words": [
+    {
+     "text": "Start",
+     "startMs": 36022,
+     "endMs": 36405
+    },
+    {
+     "text": "by",
+     "startMs": 36405,
+     "endMs": 36558
+    },
+    {
+     "text": "asking",
+     "startMs": 36558,
+     "endMs": 37018
+    },
+    {
+     "text": "your",
+     "startMs": 37018,
+     "endMs": 37325
+    },
+    {
+     "text": "agent",
+     "startMs": 37325,
+     "endMs": 37708
+    },
+    {
+     "text": "to",
+     "startMs": 37708,
+     "endMs": 37861
+    },
+    {
+     "text": "use",
+     "startMs": 37861,
+     "endMs": 38091
+    },
+    {
+     "text": "the",
+     "startMs": 38091,
+     "endMs": 38321
+    },
+    {
+     "text": "/appmap-analyze",
+     "startMs": 38321,
+     "endMs": 39470
+    },
+    {
+     "text": "skill",
+     "startMs": 39470,
+     "endMs": 39853
+    },
+    {
+     "text": "on",
+     "startMs": 39853,
+     "endMs": 40007
+    },
+    {
+     "text": "a",
+     "startMs": 40007,
+     "endMs": 40083
+    },
+    {
+     "text": "branch",
+     "startMs": 40083,
+     "endMs": 40543
+    },
+    {
+     "text": "commit",
+     "startMs": 40543,
+     "endMs": 41003
+    },
+    {
+     "text": "or",
+     "startMs": 41003,
+     "endMs": 41156
+    },
+    {
+     "text": "pull",
+     "startMs": 41156,
+     "endMs": 41463
+    },
+    {
+     "text": "request",
+     "startMs": 41463,
+     "endMs": 41999
+    }
+   ]
+  },
+  {
+   "text": "The agent starts by identifying and running integration tests that cover the code changes.",
+   "startMs": 42540,
+   "endMs": 47776,
+   "words": [
+    {
+     "text": "The",
+     "startMs": 42890,
+     "endMs": 42960
+    },
+    {
+     "text": "agent",
+     "startMs": 42960,
+     "endMs": 43262
+    },
+    {
+     "text": "starts",
+     "startMs": 43262,
+     "endMs": 43624
+    },
+    {
+     "text": "by",
+     "startMs": 43624,
+     "endMs": 43674
+    },
+    {
+     "text": "identifying",
+     "startMs": 43755,
+     "endMs": 44408
+    },
+    {
+     "text": "and",
+     "startMs": 44408,
+     "endMs": 44589
+    },
+    {
+     "text": "running",
+     "startMs": 44589,
+     "endMs": 45012
+    },
+    {
+     "text": "integration",
+     "startMs": 45012,
+     "endMs": 45665
+    },
+    {
+     "text": "tests",
+     "startMs": 45665,
+     "endMs": 45947
+    },
+    {
+     "text": "that",
+     "startMs": 46017,
+     "endMs": 46188
+    },
+    {
+     "text": "cover",
+     "startMs": 46218,
+     "endMs": 46450
+    },
+    {
+     "text": "the",
+     "startMs": 46450,
+     "endMs": 46600
+    },
+    {
+     "text": "code",
+     "startMs": 46600,
+     "endMs": 46751
+    },
+    {
+     "text": "changes",
+     "startMs": 46802,
+     "endMs": 47254
+    }
+   ]
+  },
+  {
+   "text": "Then it identifies code changes that aren't covered by integration tests",
+   "startMs": 47776,
+   "endMs": 52124,
+   "words": [
+    {
+     "text": "Then",
+     "startMs": 48126,
+     "endMs": 48274
+    },
+    {
+     "text": "it",
+     "startMs": 48274,
+     "endMs": 48392
+    },
+    {
+     "text": "identifies",
+     "startMs": 48392,
+     "endMs": 49001
+    },
+    {
+     "text": "code",
+     "startMs": 49100,
+     "endMs": 49257
+    },
+    {
+     "text": "changes",
+     "startMs": 49257,
+     "endMs": 49719
+    },
+    {
+     "text": "that",
+     "startMs": 49719,
+     "endMs": 49975
+    },
+    {
+     "text": "aren't",
+     "startMs": 49975,
+     "endMs": 50359
+    },
+    {
+     "text": "covered",
+     "startMs": 50359,
+     "endMs": 50792
+    },
+    {
+     "text": "by",
+     "startMs": 50801,
+     "endMs": 50929
+    },
+    {
+     "text": "integration",
+     "startMs": 50929,
+     "endMs": 51529
+    },
+    {
+     "text": "tests",
+     "startMs": 51608,
+     "endMs": 51608
+    }
+   ]
+  },
+  {
+   "text": "and it synthesizes new tests accordingly.",
+   "startMs": 52124,
+   "endMs": 55128,
+   "words": [
+    {
+     "text": "and",
+     "startMs": 52470,
+     "endMs": 52551
+    },
+    {
+     "text": "it",
+     "startMs": 52551,
+     "endMs": 52632
+    },
+    {
+     "text": "synthesizes",
+     "startMs": 52682,
+     "endMs": 53371
+    },
+    {
+     "text": "new",
+     "startMs": 53371,
+     "endMs": 53553
+    },
+    {
+     "text": "tests",
+     "startMs": 53553,
+     "endMs": 53866
+    },
+    {
+     "text": "accordingly",
+     "startMs": 53866,
+     "endMs": 54605
+    }
+   ]
+  },
+  {
+   "text": "Each integration test runs a whole flow through the app.",
+   "startMs": 55128,
+   "endMs": 58636,
+   "words": [
+    {
+     "text": "Each",
+     "startMs": 55475,
+     "endMs": 55640
+    },
+    {
+     "text": "integration",
+     "startMs": 55640,
+     "endMs": 56312
+    },
+    {
+     "text": "test",
+     "startMs": 56341,
+     "endMs": 56536
+    },
+    {
+     "text": "runs",
+     "startMs": 56614,
+     "endMs": 56838
+    },
+    {
+     "text": "a",
+     "startMs": 56838,
+     "endMs": 56896
+    },
+    {
+     "text": "whole",
+     "startMs": 56896,
+     "endMs": 57120
+    },
+    {
+     "text": "flow",
+     "startMs": 57256,
+     "endMs": 57451
+    },
+    {
+     "text": "through",
+     "startMs": 57539,
+     "endMs": 57889
+    },
+    {
+     "text": "the",
+     "startMs": 57889,
+     "endMs": 57948
+    },
+    {
+     "text": "app",
+     "startMs": 58113,
+     "endMs": 58113
+    }
+   ]
+  },
+  {
+   "text": "AppMap captures every web request, function call, and database query.",
+   "startMs": 58636,
+   "endMs": 63752,
+   "words": [
+    {
+     "text": "AppMap",
+     "startMs": 58983,
+     "endMs": 59335
+    },
+    {
+     "text": "captures",
+     "startMs": 59335,
+     "endMs": 59952
+    },
+    {
+     "text": "every",
+     "startMs": 59952,
+     "endMs": 60324
+    },
+    {
+     "text": "web",
+     "startMs": 60333,
+     "endMs": 60529
+    },
+    {
+     "text": "request",
+     "startMs": 60549,
+     "endMs": 61282
+    },
+    {
+     "text": "function",
+     "startMs": 61390,
+     "endMs": 61693
+    },
+    {
+     "text": "call",
+     "startMs": 61693,
+     "endMs": 62006
+    },
+    {
+     "text": "and",
+     "startMs": 62163,
+     "endMs": 62290
+    },
+    {
+     "text": "database",
+     "startMs": 62329,
+     "endMs": 62907
+    },
+    {
+     "text": "query",
+     "startMs": 62907,
+     "endMs": 63210
+    }
+   ]
+  },
+  {
+   "text": "The agent runs the tests that cover the code changes, recording a trace of each one.",
+   "startMs": 63752,
+   "endMs": 68868,
+   "words": [
+    {
+     "text": "The",
+     "startMs": 64102,
+     "endMs": 64170
+    },
+    {
+     "text": "agent",
+     "startMs": 64170,
+     "endMs": 64463
+    },
+    {
+     "text": "runs",
+     "startMs": 64463,
+     "endMs": 64698
+    },
+    {
+     "text": "the",
+     "startMs": 64698,
+     "endMs": 64873
+    },
+    {
+     "text": "tests",
+     "startMs": 64873,
+     "endMs": 65166
+    },
+    {
+     "text": "that",
+     "startMs": 65166,
+     "endMs": 65401
+    },
+    {
+     "text": "cover",
+     "startMs": 65401,
+     "endMs": 65694
+    },
+    {
+     "text": "the",
+     "startMs": 65694,
+     "endMs": 65860
+    },
+    {
+     "text": "code",
+     "startMs": 65889,
+     "endMs": 66104
+    },
+    {
+     "text": "changes",
+     "startMs": 66104,
+     "endMs": 66524
+    },
+    {
+     "text": "recording",
+     "startMs": 66797,
+     "endMs": 67256
+    },
+    {
+     "text": "a",
+     "startMs": 67315,
+     "endMs": 67364
+    },
+    {
+     "text": "trace",
+     "startMs": 67364,
+     "endMs": 67696
+    },
+    {
+     "text": "of",
+     "startMs": 67696,
+     "endMs": 67823
+    },
+    {
+     "text": "each",
+     "startMs": 67823,
+     "endMs": 68086
+    },
+    {
+     "text": "one",
+     "startMs": 68086,
+     "endMs": 68301
+    }
+   ]
+  },
+  {
+   "text": "If a new test fails, that's a finding.",
+   "startMs": 68868,
+   "endMs": 71848,
+   "words": [
+    {
+     "text": "If",
+     "startMs": 69215,
+     "endMs": 69263
+    },
+    {
+     "text": "a",
+     "startMs": 69263,
+     "endMs": 69291
+    },
+    {
+     "text": "new",
+     "startMs": 69330,
+     "endMs": 69540
+    },
+    {
+     "text": "test",
+     "startMs": 69540,
+     "endMs": 69817
+    },
+    {
+     "text": "fails",
+     "startMs": 69817,
+     "endMs": 70295
+    },
+    {
+     "text": "that's",
+     "startMs": 70295,
+     "endMs": 70706
+    },
+    {
+     "text": "a",
+     "startMs": 70706,
+     "endMs": 70773
+    },
+    {
+     "text": "finding",
+     "startMs": 70773,
+     "endMs": 71299
+    }
+   ]
+  },
+  {
+   "text": "The agent also runs each test on the base revision.",
+   "startMs": 71848,
+   "endMs": 75332,
+   "words": [
+    {
+     "text": "The",
+     "startMs": 72196,
+     "endMs": 72277
+    },
+    {
+     "text": "agent",
+     "startMs": 72277,
+     "endMs": 72580
+    },
+    {
+     "text": "also",
+     "startMs": 72661,
+     "endMs": 72863
+    },
+    {
+     "text": "runs",
+     "startMs": 72863,
+     "endMs": 73136
+    },
+    {
+     "text": "each",
+     "startMs": 73136,
+     "endMs": 73399
+    },
+    {
+     "text": "test",
+     "startMs": 73399,
+     "endMs": 73632
+    },
+    {
+     "text": "on",
+     "startMs": 73662,
+     "endMs": 73784
+    },
+    {
+     "text": "the",
+     "startMs": 73794,
+     "endMs": 73996
+    },
+    {
+     "text": "base",
+     "startMs": 73996,
+     "endMs": 74259
+    },
+    {
+     "text": "revision",
+     "startMs": 74259,
+     "endMs": 74805
+    }
+   ]
+  },
+  {
+   "text": "That way, the \"before\" and \"after\" code behavior can be compared.",
+   "startMs": 75332,
+   "endMs": 79368,
+   "words": [
+    {
+     "text": "That",
+     "startMs": 75681,
+     "endMs": 75936
+    },
+    {
+     "text": "way",
+     "startMs": 75936,
+     "endMs": 76128
+    },
+    {
+     "text": "the",
+     "startMs": 76128,
+     "endMs": 76320
+    },
+    {
+     "text": "before",
+     "startMs": 76320,
+     "endMs": 76703
+    },
+    {
+     "text": "and",
+     "startMs": 76703,
+     "endMs": 76894
+    },
+    {
+     "text": "after",
+     "startMs": 76894,
+     "endMs": 77214
+    },
+    {
+     "text": "code",
+     "startMs": 77214,
+     "endMs": 77469
+    },
+    {
+     "text": "behavior",
+     "startMs": 77469,
+     "endMs": 77980
+    },
+    {
+     "text": "can",
+     "startMs": 77980,
+     "endMs": 78171
+    },
+    {
+     "text": "be",
+     "startMs": 78171,
+     "endMs": 78299
+    },
+    {
+     "text": "compared",
+     "startMs": 78299,
+     "endMs": 78810
+    }
+   ]
+  },
+  {
+   "text": "Here, the traces show a changed return value.",
+   "startMs": 79368,
+   "endMs": 82804,
+   "words": [
+    {
+     "text": "Here",
+     "startMs": 79727,
+     "endMs": 79963
+    },
+    {
+     "text": "the",
+     "startMs": 80229,
+     "endMs": 80229
+    },
+    {
+     "text": "traces",
+     "startMs": 80288,
+     "endMs": 80663
+    },
+    {
+     "text": "show",
+     "startMs": 80663,
+     "endMs": 80948
+    },
+    {
+     "text": "a",
+     "startMs": 80948,
+     "endMs": 81017
+    },
+    {
+     "text": "changed",
+     "startMs": 81017,
+     "endMs": 81529
+    },
+    {
+     "text": "return",
+     "startMs": 81529,
+     "endMs": 81963
+    },
+    {
+     "text": "value",
+     "startMs": 81963,
+     "endMs": 82278
+    }
+   ]
+  },
+  {
+   "text": "The agent writes up all the problems it found in a findings report.",
+   "startMs": 82804,
+   "endMs": 86792,
+   "words": [
+    {
+     "text": "The",
+     "startMs": 83151,
+     "endMs": 83209
+    },
+    {
+     "text": "agent",
+     "startMs": 83209,
+     "endMs": 83480
+    },
+    {
+     "text": "writes",
+     "startMs": 83480,
+     "endMs": 83809
+    },
+    {
+     "text": "up",
+     "startMs": 83809,
+     "endMs": 83916
+    },
+    {
+     "text": "all",
+     "startMs": 83916,
+     "endMs": 84080
+    },
+    {
+     "text": "the",
+     "startMs": 84080,
+     "endMs": 84235
+    },
+    {
+     "text": "problems",
+     "startMs": 84245,
+     "endMs": 84710
+    },
+    {
+     "text": "it",
+     "startMs": 84710,
+     "endMs": 84777
+    },
+    {
+     "text": "found",
+     "startMs": 84903,
+     "endMs": 85136
+    },
+    {
+     "text": "in",
+     "startMs": 85136,
+     "endMs": 85262
+    },
+    {
+     "text": "a",
+     "startMs": 85262,
+     "endMs": 85310
+    },
+    {
+     "text": "findings",
+     "startMs": 85320,
+     "endMs": 85823
+    },
+    {
+     "text": "report",
+     "startMs": 85823,
+     "endMs": 86220
+    }
+   ]
+  },
+  {
+   "text": "The most serious ones come first.",
+   "startMs": 86792,
+   "endMs": 89244,
+   "words": [
+    {
+     "text": "The",
+     "startMs": 87142,
+     "endMs": 87215
+    },
+    {
+     "text": "most",
+     "startMs": 87215,
+     "endMs": 87445
+    },
+    {
+     "text": "serious",
+     "startMs": 87445,
+     "endMs": 87852
+    },
+    {
+     "text": "ones",
+     "startMs": 87852,
+     "endMs": 88082
+    },
+    {
+     "text": "come",
+     "startMs": 88082,
+     "endMs": 88311
+    },
+    {
+     "text": "first",
+     "startMs": 88311,
+     "endMs": 88729
+    }
+   ]
+  },
+  {
+   "text": "Each finding comes with an AppMap trace that demonstrates it.",
+   "startMs": 89244,
+   "endMs": 93160,
+   "words": [
+    {
+     "text": "Each",
+     "startMs": 89590,
+     "endMs": 89826
+    },
+    {
+     "text": "finding",
+     "startMs": 89826,
+     "endMs": 90240
+    },
+    {
+     "text": "comes",
+     "startMs": 90240,
+     "endMs": 90535
+    },
+    {
+     "text": "with",
+     "startMs": 90535,
+     "endMs": 90772
+    },
+    {
+     "text": "an",
+     "startMs": 90772,
+     "endMs": 90890
+    },
+    {
+     "text": "AppMap",
+     "startMs": 90890,
+     "endMs": 91244
+    },
+    {
+     "text": "trace",
+     "startMs": 91244,
+     "endMs": 91540
+    },
+    {
+     "text": "that",
+     "startMs": 91540,
+     "endMs": 91776
+    },
+    {
+     "text": "demonstrates",
+     "startMs": 91776,
+     "endMs": 92485
+    },
+    {
+     "text": "it",
+     "startMs": 92485,
+     "endMs": 92603
+    }
+   ]
+  },
+  {
+   "text": "Here: one live request, then the same cached response read over and over.",
+   "startMs": 93160,
+   "endMs": 98828,
+   "words": [
+    {
+     "text": "Here",
+     "startMs": 93517,
+     "endMs": 93783
+    },
+    {
+     "text": "one",
+     "startMs": 94157,
+     "endMs": 94245
+    },
+    {
+     "text": "live",
+     "startMs": 94245,
+     "endMs": 94639
+    },
+    {
+     "text": "request",
+     "startMs": 94639,
+     "endMs": 95535
+    },
+    {
+     "text": "then",
+     "startMs": 95653,
+     "endMs": 95791
+    },
+    {
+     "text": "the",
+     "startMs": 95791,
+     "endMs": 95988
+    },
+    {
+     "text": "same",
+     "startMs": 95988,
+     "endMs": 96244
+    },
+    {
+     "text": "cached",
+     "startMs": 96244,
+     "endMs": 96598
+    },
+    {
+     "text": "response",
+     "startMs": 96638,
+     "endMs": 97140
+    },
+    {
+     "text": "read",
+     "startMs": 97238,
+     "endMs": 97464
+    },
+    {
+     "text": "over",
+     "startMs": 97464,
+     "endMs": 97740
+    },
+    {
+     "text": "and",
+     "startMs": 97740,
+     "endMs": 97947
+    },
+    {
+     "text": "over",
+     "startMs": 97947,
+     "endMs": 98252
+    }
+   ]
+  },
+  {
+   "text": "Install the AppMap Analyze skill to get started.",
+   "startMs": 98828,
+   "endMs": 104100,
+   "words": [
+    {
+     "text": "Install",
+     "startMs": 99174,
+     "endMs": 99672
+    },
+    {
+     "text": "the",
+     "startMs": 99672,
+     "endMs": 99885
+    },
+    {
+     "text": "AppMap",
+     "startMs": 99885,
+     "endMs": 100311
+    },
+    {
+     "text": "Analyze",
+     "startMs": 100311,
+     "endMs": 100809
+    },
+    {
+     "text": "skill",
+     "startMs": 100809,
+     "endMs": 101164
+    },
+    {
+     "text": "to",
+     "startMs": 101164,
+     "endMs": 101306
+    },
+    {
+     "text": "get",
+     "startMs": 101306,
+     "endMs": 101519
+    },
+    {
+     "text": "started",
+     "startMs": 101519,
+     "endMs": 102017
+    }
+   ]
+  }
+ ]
+}

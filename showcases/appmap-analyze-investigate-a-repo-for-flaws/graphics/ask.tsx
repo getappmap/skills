@@ -1,13 +1,16 @@
-/* How you start: a prompt with the request typed in, and the three things
- * you can point the skill at. The example in this video is a branch.
- * The prompt is on screen from the first frame; the cards come in after 1 s.
+/* How you start: a prompt with the request typed in, and the three kinds
+ * of code change you can point the skill at: a branch, a commit, a pull
+ * request. The example in this video is a branch.
+ * The prompt is on screen from the first frame; the cards come in at 3.6 s,
+ * when the second caption starts.
  * The prompt is plain on purpose: it is not drawn as any one agent's product. */
 const MONO = "ui-monospace, Menlo, monospace";
+const CARDS_AT = 3.6; // seconds: when the second caption starts
 
 const TARGETS = [
-  { name: "A branch", what: "What the branch changed", example: true },
-  { name: "A component", what: "One part of the code", example: false },
-  { name: "A project", what: "All of it", example: false },
+  { name: "A branch", what: "Everything it changed", example: true },
+  { name: "A commit", what: "One change", example: false },
+  { name: "A pull request", what: "Before you merge", example: false },
 ];
 
 export default function Ask() {
@@ -22,17 +25,17 @@ export default function Ask() {
         <text x={104} y={92} fill="var(--muted-foreground)" fontSize={22}>
           Ask your AI agent
         </text>
-        <text x={104} y={150} fontSize={38} fontFamily={MONO} fontWeight={700}>
+        <text x={104} y={150} fontSize={34} fontFamily={MONO} fontWeight={700}>
           <tspan fill="var(--muted-foreground)">› </tspan>
           <tspan fill="var(--primary)">/appmap-analyze</tspan>
           <tspan fill="var(--foreground)" dx={18}>
-            the retry-on-busy branch
+            the network-thermostats branch
           </tspan>
         </text>
         {TARGETS.map((t, i) => {
           const x = 70 + i * 390;
           return (
-            <g key={t.name} className="aa-ask-card" style={{ animationDelay: `${1 + i * 0.45}s` }}>
+            <g key={t.name} className="aa-ask-card" style={{ animationDelay: `${CARDS_AT + i * 0.45}s` }}>
               <rect
                 x={x}
                 y={250}

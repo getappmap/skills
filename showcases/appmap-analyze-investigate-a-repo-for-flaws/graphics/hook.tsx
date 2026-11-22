@@ -1,15 +1,15 @@
 /* Why runtime data: one retry loop, drawn as one sequence diagram of the
- * made-up thermostat service. Two lifelines, service and thermostat. The
- * service sends one request and gets "busy" back. Under that, a loop frame
- * holds a call the service makes to itself, read_reply(), and a dashed
+ * made-up heating app, on the network path the branch adds. Two lifelines,
+ * app and thermostat. The app sends one request and gets "busy" back. Under
+ * that, a loop frame holds a call the app makes to itself, read_reply(), and a dashed
  * arrow to the thermostat: the loop looks like it asks again. Beside the
  * frame, "EXPECTED ~3×". All of that is on screen from the first frame.
- * When the second caption starts, the dashed arrow is crossed out in red
+ * When the third caption starts, the dashed arrow is crossed out in red
  * and "ACTUAL 4,309×" comes in: the loop never asked again. The same
  * number comes back on the finding slide. */
 const MONO = "ui-monospace, Menlo, monospace";
 const RED = "#f87171";
-const RUN_AT = 4; // seconds: when the second caption starts
+const RUN_AT = 7; // seconds: when the third caption starts
 const A = 250; // the service's lifeline
 const B = 760; // the thermostat's lifeline
 
@@ -43,7 +43,7 @@ export default function Hook() {
         .aa-hook-run { animation: aa-hook-in 0.5s ease-out ${RUN_AT}s both; }
       `}</style>
       <svg viewBox="0 0 1280 560" style={{ width: "100%", height: "74%", fontFamily: "var(--font-body)" }} preserveAspectRatio="xMidYMid meet">
-        <Head x={A} label="service" />
+        <Head x={A} label="app" />
         <Head x={B} label="thermostat" />
 
         <Arrow x1={A} x2={B} y={140} color="var(--foreground)" />

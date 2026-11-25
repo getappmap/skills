@@ -27,7 +27,7 @@ meta:
   view: embed
   template: feature-explainer
   sceneMaxMs: 14000
-  voiceover: { voice: Matthew, engine: generative }
+  voiceover: { polly: { voice: Matthew, engine: generative } }
   embedCaptions: true
   soundtrack: { src: voiceover, volume: 1, sync: true }
 

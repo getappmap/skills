@@ -1,0 +1,184 @@
+meta:
+  title: /appmap-gold-traces - Known-good runtime traces of a repo
+  description: "The appmap-gold-traces skill keeps a small set of AppMap traces in your repository: your AI agent picks the tests, records them, and updates a trace only when the code's behavior changes."
+  notes: |-
+    Template: feature explainer, made for the 4:3 embed. The target length is 90 s, not the template's 45 s, because there are twelve scenes: the outline was widened to say why gold traces are the answer, what makes a good one, how they show how much review a code change needs, and what happens when a feature has no gold trace. No voiceover planned, so timing will come from the captions.
+
+    The argument, in order. (1) What code does when it runs is worth looking at: a trace shows problems that a passing test and the source don't. (2) To spot a change in behavior you need two traces, one from before the code change and one from after. (3) Gold traces are the 'before' trace: a known-good trace of each important integration test, committed with the code, so it is already there for every branch and every review, and nobody has to check out and record the old revision first.
+
+    The order of the scenes: the problem (a passing test hides a behavior change), the answer (a gold trace is the 'before' trace), what you get after a code change (which behavior changed, how closely to review, which change is unexpected, and new code ending up covered), then how to get them. What you get comes before how to get them on purpose: the viewer should want gold traces before watching them being made. It is not the order you do things in. The video favors value over process: how the agent picks tests, records them and finds a test for new code is left to one slide ('Gold traces can be fully managed by your AI agent').
+
+    What the skill does: it keeps a set of gold traces in the repository. A gold trace is an AppMap trace of one integration test, committed to git, that shows what the code did when the test ran. The file gold_traces/manifest.yaml lists the tests, and the traces are in gold_traces/baseline/appmaps. Before a trace is committed, every recorded value is replaced with a short token such as <v1>, so a gold trace can't hold a secret. After a code change, the agent records the tests again and compares each new trace with its gold trace. How much the traces changed says how closely to review the code change: when no gold trace changes, the code behaves as it reads, with no side effects, and a quick review is enough; when traces change, the change gets a detailed review. Each change in behavior is matched to the code change that caused it. A change the branch was meant to make is expected, and that trace becomes the new gold trace. A change the branch wasn't meant to make is unexpected, and is flagged. The agent also checks that a gold trace runs all of the changed code, and adds a test where none does.
+
+    What makes a good gold trace: it is moderately sized, stable, and runs one part of the app from the request to the database, the I/O, and back. Moderately sized, because it is read again on every later review. Stable, because a trace that differs from run to run looks changed every time, and people learn to ignore it. All the way through, because a unit test's trace shows one function, not a part of the app. One for each part, because several traces of the same path add review work and guard nothing more. A security check also gets a trace of the refused case, because a dropped check doesn't show in a trace of the allowed case.
+
+    When a feature has no gold trace: a gold trace only guards code it runs. When a change touches code that no gold trace runs, the agent looks for an existing test that reaches it, and writes a new one only if none does. Then it checks that test like any other and adds it to the set. If no suitable test can be found or written, the code stays uncovered and the review says so.
+
+    Matching behavior changes to code changes is done by another skill, appmap-review, which the gold-traces skill calls on. The video shows the result and names that skill in one small line.
+
+    Left out on purpose: that the agent records each test twice to check the trace is stable (cut as a detail; 'stable' is on the slide about a good gold trace), the engine's command names (check, update, discover, covers, plan), the manifest's fields, monorepos, and upgrading an old manifest. The video shows what to ask the agent and what comes back.
+
+    The skill works with any AI agent that runs skills, not only Claude. Slides and captions will say 'your AI agent' or 'the agent'.
+
+    The one example, used only as supporting pictures: the made-up thermostat service from the appmap-analyze showcase, a small web app with a database that sends commands to thermostats over HTTP. Its gold traces are four tests: log in, save a schedule, send a command, and a refused command from a user who doesn't own the thermostat. Later, a branch called retry-on-busy changes test_send_command's trace in two ways, one expected and one not, and adds busy-thermostat handling that no gold trace runs. Every picture will be a drawn graphic, not a screenshot.
+  loop: true
+  view: embed
+  template: feature-explainer
+  sceneMaxMs: 9000
+  targetMs: 90000
+  embedCaptions: true
+
+scenes:
+  - id: title
+    theme: statement
+    eyebrow: Title
+    title: "/appmap-gold-traces: Known-good runtime traces of a repo"
+    note: "A title card: the skill's name under the AppMap logo, as in the appmap-analyze showcase."
+    media:
+      kind: image
+      asset: appmap-mark
+      alt: "AppMap logo: a white A on a pink circle"
+      frame: mark
+  - id: problem
+    theme: console
+    eyebrow: Why look at runtime behavior
+    title: A trace shows what the code actually did, including what you can't see by reading it
+    note: "The why, kept broad: what code does when it runs is worth looking at for several reasons, not one. Graphic: left, a few lines of the thermostat service's source that look fine. Right, the trace of one test that runs them, with three things marked, each a different kind of thing a trace shows: a query that ran 200 times (cost), a request out to another service (a side effect), and an ownership check that never ran (security). One line under it: the test passed, and none of this is in the test result or the diff. The slide makes no claim about catching bugs; the missing check is picked up again on the 'unexpected change' slide."
+    media:
+      kind: graphic
+      graphic: why
+      alt: "Left: three lines of source that look fine. Right: the trace of one test that runs them, with three things marked: a query that ran 200 times, a request out to another service, and an ownership check that never ran"
+      frame: full
+    captions:
+      - text: Reading code tells you what it should do.
+      - text: A trace shows you what it actually did.
+  - id: baseline
+    theme: console
+    eyebrow: Why gold traces
+    title: "Spotting a change in behavior takes two traces: one from before the code change, and one from after"
+    note: "Why gold traces are the answer. Graphic: two traces of the same test side by side, 'before the code change' and 'after', with the one differing step marked. The 'after' trace is easy: record the test now. Under the 'before' trace, the two ways to get it. Without gold traces: check out the old revision, set it up, run its tests, every time. With gold traces: it is already in the repository, next to the code."
+    media:
+      kind: graphic
+      graphic: baseline
+      alt: "Two traces of one test, from before a code change and from after. One step differs. Under them: the after trace is recorded now; the before trace is already in your repository when you have gold traces"
+      frame: full
+    captions:
+      - text: To spot a change in behavior, you need two traces.
+      - text: The hard part is having one from before the change.
+  - id: what
+    theme: console
+    eyebrow: Why gold traces
+    title: A gold trace represents one integration test, committed to your repository
+    note: "Graphic: the gold_traces folder in the thermostat service. manifest.yaml lists four integration tests, and beside it are four trace files, one for each test."
+    media:
+      kind: graphic
+      graphic: what
+      alt: "The gold_traces folder: manifest.yaml lists four integration tests, and an arrow leads from each to its committed trace file"
+      frame: full
+    captions:
+      - text: That's what a gold trace is.
+      - text: It's a trace of one integration test, kept in your repository.
+  - id: review
+    theme: console
+    eyebrow: What you get
+    title: After a code change, you see exactly which behavior changed
+    note: "Graphic: the four tests recorded again on the retry-on-busy branch, each beside its gold trace. Three match. One, test_send_command, differs in two steps: a new repeated request to the thermostat, and the ownership check is gone."
+    media:
+      kind: graphic
+      graphic: review
+      alt: "Four tests recorded again on a branch, each compared with its gold trace. Three are the same. One, test_send_command, changed in two steps: a request is now sent up to 3 times, and check_owner no longer runs"
+      frame: full
+    captions:
+      - text: After a code change, your AI agent records the tests again.
+      - text: Here, one of them no longer matches.
+  - id: triage
+    theme: console
+    eyebrow: What you get
+    title: How much the gold traces changed tells you how closely to review a code change
+    note: "Gold traces as a way to decide how much review a change needs. Graphic: two branches of the thermostat service, side by side. Left, rename-settings: 14 files changed, 0 of 4 gold traces changed. It behaves as it reads, with no side effects, so a quick review is enough. Right, retry-on-busy: 3 files changed, 1 gold trace changed in two steps. Its behavior changed, so it gets a detailed review. The contrast is the point: the bigger diff is the trivial one."
+    media:
+      kind: graphic
+      graphic: triage
+      alt: "Two branches. rename-settings: 14 files changed, 0 of 4 gold traces changed, a quick review is enough. retry-on-busy: 3 files changed, 1 of 4 gold traces changed, review it closely"
+      frame: full
+    captions:
+      - text: If they all match, the change does only what it appears to.
+      - text: If one doesn't, you look closer.
+  - id: attribute
+    theme: console
+    eyebrow: What you get
+    title: Each change in behavior is matched to the code change that caused it, so an unexpected one stands out
+    note: "The main point of the section. Graphic: the two behavior changes found on the retry-on-busy branch on the left, the branch's code changes on the right, with a line joining each pair. The repeated request joins the new retry loop, which is what the branch is for: expected. The missing ownership check joins an edit to a shared helper that the branch never meant to change: unexpected, and flagged. This is the problem from slide 2, now caught. A small line under it: the expected change becomes the new gold trace. The appmap-review skill does this matching; one small line says so."
+    media:
+      kind: graphic
+      graphic: attribute
+      alt: "Two behavior changes, each joined to the code change that caused it. The repeated request comes from the new retry loop: expected. The missing check_owner comes from an edit to a shared helper: unexpected"
+      frame: full
+    captions:
+      - text: Then the agent ties each change back to the code that caused it.
+      - text: This one wasn't meant to happen.
+  - id: gap
+    theme: console
+    eyebrow: What you get
+    title: "Every code change ends up covered: when no gold trace runs the new code, your AI agent adds a test for it"
+    note: "Value: the tests keep up with the code, and you find out where they don't. Graphic: the retry-on-busy branch's changed code, listed, each with the gold trace that runs it. One, the new busy-thermostat handling, has none, and is marked 'no gold trace runs this'. An arrow to the result: a fifth gold trace, test_busy_thermostat, now runs it. How the agent finds or writes that test is not shown."
+    media:
+      kind: graphic
+      graphic: gap
+      alt: Three pieces of changed code, each with the gold trace that runs it. BusyHandler.wait has none, so the agent adds test_busy_thermostat, which becomes the fifth gold trace
+      frame: full
+    captions:
+      - text: It also finds new code that no gold trace runs.
+      - text: So it adds a test for it.
+  - id: ask
+    theme: console
+    eyebrow: How to get them
+    title: Gold traces can be fully managed by your AI agent
+    note: "Value: you don't maintain gold traces by hand. Graphic: a plain drawn agent prompt with '/appmap-gold-traces create gold traces for this project' typed in. Under it, what the agent takes care of: it picks one integration test for each important part of the app, commits their traces, and keeps them up to date as the code changes. This slide carries what the cut 'the agent picks one test for each part' slide said."
+    media:
+      kind: graphic
+      graphic: ask
+      alt: "A prompt with the request '/appmap-gold-traces create gold traces for this project', above three cards: picks the tests, commits the traces, keeps them current"
+      frame: full
+    captions:
+      - text: You don't maintain gold traces by hand.
+      - text: You ask your AI agent, and it looks after them.
+  - id: good
+    theme: console
+    eyebrow: How to get them
+    title: A good gold trace is moderately sized, stable, and runs one part of the app from request to database, I/O, and back
+    note: "Graphic: one good trace, test_send_command, with three marks on it. Moderately sized: 40 steps, 12 KB, because it is read again on every review. Stable: the same on every run. One part of the app, all the way through: a web request in, the service's code, a database query, a request out to the thermostat, and the response back. Beside it, faded, the two kinds that don't qualify: a unit test's trace with one function in it, and a 3 MB trace that is one helper called 9,000 times."
+    media:
+      kind: graphic
+      graphic: good
+      alt: "One good gold trace, test_send_command: a request in, the service's code, a database query, a request out, and the response back. Beside it: moderately sized, stable, one part of the app. Under it, two that don't qualify: a unit test's trace, and a 3 MB trace of one helper called 9,000 times"
+      frame: full
+    captions:
+      - text: It picks tests with small traces that come out the same every time.
+      - text: Each test follows a request through the app and back.
+    maxMs: 10500
+  - id: values
+    theme: console
+    eyebrow: How to get them
+    title: "Gold traces are safe to commit: every recorded value is replaced with a placeholder"
+    note: "The security slide: a gold trace can't leak a secret into git. Graphic: one step of a trace, before and after. Before, as recorded: an email address and a session token, marked as things you must not commit. After, as committed: <v1> and <v2>. The function names and the SQL stay the same, so the trace still shows what the code did."
+    media:
+      kind: graphic
+      graphic: values
+      alt: One part of a trace, as recorded and as committed. As recorded it holds an email address and a session token. As committed, they are the placeholders <v1> and <v2>. The function names and the SQL are the same
+      frame: full
+    captions:
+      - text: And gold traces are safe to commit.
+      - text: The agent swaps every recorded value for a placeholder first.
+  - id: end
+    theme: console
+    eyebrow: Close
+    title: Get the appmap-gold-traces skill
+    note: "Graphic: the end card, as in the appmap-analyze showcase. GitHub's logo and the repository's name, getappmap/skills, drawn large, and a line that the skill works with any AI agent."
+    media:
+      kind: graphic
+      graphic: end
+      alt: "GitHub's logo beside the repository's name, getappmap/skills. Under it: works with any AI agent that runs skills"
+      frame: full
+    captions:
+      - text: You'll find the gold traces skill on GitHub.

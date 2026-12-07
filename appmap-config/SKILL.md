@@ -184,6 +184,12 @@ Labels apply to functions only. If the thing you want to see is a field read
 or an environment variable, there is nothing to label. You'll have to add an
 accessor function and label that.
 
+Some agents also put labels on individual calls, describing that call
+rather than the function: appmap-ruby, for example, labels an OpenSSL
+signing call made with a SHA-1 digest `crypto.algorithm.SHA1`. The agent
+decides these; they can't be configured. Tools treat a call as having its
+own labels plus its function's, so these work wherever labels do.
+
 ## Layout: how many `appmap.yml` files
 
 One `appmap.yml` per recorded project. A recorder looks for the file in the
@@ -228,6 +234,11 @@ and the label syntax for that agent.
    ```sh
    jq -r '.classMap | .. | objects | select(.labels) | "\(.name)  \(.labels | join(" "))"' \
      tmp/appmap/<framework>/<test>.appmap.json
+   ```
+   and the labels agents put on individual calls from its `events`:
+   ```sh
+   jq -r '.events[] | select(.labels) | "\(.defined_class)\(if .static then "." else "#" end)\(.method_id)  \(.labels | join(" "))"' \
+     tmp/appmap/<framework>/<test>.appmap.json | sort | uniq -c
    ```
 3. Find every label in the source when you need an inventory:
    ```sh

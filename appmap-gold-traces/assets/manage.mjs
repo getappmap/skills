@@ -845,6 +845,8 @@ function assessAppMap(appmap, byteSize = 0, projectPackages = []) {
   let httpRequests = 0;
 
   for (const event of calls) {
+    // Agents may label a call itself, e.g. crypto.algorithm.SHA1 on a signing call.
+    for (const label of Array.isArray(event.labels) ? event.labels : []) labels.add(String(label));
     if (event.sql_query) {
       sqlQueries += 1;
       frequencies.set('SQL', (frequencies.get('SQL') ?? 0) + 1);

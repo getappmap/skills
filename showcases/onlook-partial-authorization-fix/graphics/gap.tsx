@@ -1,8 +1,4 @@
-/* Why tests and review missed it, as one picture of the request path. The
- * tests (16 bun test files) cover only browser-side helpers. The review sees
- * the 41-line diff: the five operations it changed. Neither reaches the ~40
- * untouched operations. Tests are on screen from the first frame; the review
- * bracket and the "seen by neither" mark come with the caption "review". */
+/* What the tests, the diff, and neither covered. */
 const GREEN = "#4ade80";
 const AMBER = "#fbbf24";
 const RED = "#f87171";
@@ -32,24 +28,25 @@ export default function Gap() {
     <div className="h-full w-full" style={{ background: "var(--card)" }}>
       <style>{`
         @keyframes ol-gap-in { from { opacity: 0; } to { opacity: 1; } }
-        .ol-gap-review { animation: ol-gap-in 0.5s ease-out both; animation-delay: var(--caption-review-start); }
-        .ol-gap-none { animation: ol-gap-in 0.5s ease-out both; animation-delay: calc(var(--caption-review-start) + 2.4s); }
+        .ol-gap-review { animation: ol-gap-in 0.5s ease-out both; animation-delay: var(--caption-review-start, 0s); }
+        .ol-gap-none { animation: ol-gap-in 0.5s ease-out both; animation-delay: var(--caption-review-start, 0s); }
       `}</style>
       <svg viewBox="0 0 1280 560" style={{ width: "100%", height: "74%", fontFamily: "var(--font-body)" }} preserveAspectRatio="xMidYMid meet">
-        <Zone x={40} w={270} label="browser" sub="helpers" color="var(--border)" />
-        <Zone x={340} w={290} label="5 operations" sub="the fix changed" color="var(--border)" />
-        <Zone x={660} w={400} label="about 40 operations" sub="the fix didn't touch" color="var(--border)" />
-        <Zone x={1090} w={160} label="database" sub="" color="var(--border)" />
+        <Zone x={40} w={270} label="Browser helpers" sub="The tests ran here" color="var(--border)" />
+        <Zone x={340} w={290} label="5 operations" sub="Changed by the patch" color="var(--border)" />
+        <Zone x={660} w={400} label="About 40 operations" sub="Outside the patch" color="var(--border)" />
+        <Zone x={1090} w={160} label="Database" sub="" color="var(--border)" />
 
-        <Bracket x={40} w={270} y={160} up color={GREEN} label="tests · 16 files" />
+        <Bracket x={40} w={270} y={160} up color={GREEN} label="Tests" />
         <g className="ol-gap-review">
-          <Bracket x={340} w={290} y={392} up={false} color={AMBER} label="review · 41-line diff" />
+          <Bracket x={340} w={290} y={392} up={false} color={AMBER} label="Diff review" />
         </g>
         <g className="ol-gap-none">
           <rect x={660} y={210} width={400} height={130} rx={16} fill="none" stroke={RED} strokeWidth={4} strokeDasharray="12 9" />
-          <text x={860} y={150} textAnchor="middle" fill={RED} fontSize={27} fontWeight={800}>seen by neither</text>
+          <text x={860} y={150} textAnchor="middle" fill={RED} fontSize={27} fontWeight={800}>Seen by neither</text>
         </g>
       </svg>
     </div>
   );
 }
+

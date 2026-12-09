@@ -47,7 +47,7 @@ export default function Coverage() {
         <g className="ol-cov-add">
           <path d="M 640 410 V 432 M 626 422 L 640 438 L 654 422" stroke={GREEN} strokeWidth={4} fill="none" />
           <rect x={60} y={444} width={1160} height={100} rx={16} fill="var(--secondary)" stroke={GREEN} strokeWidth={3} />
-          <text x={90} y={484} fill={GREEN} fontSize={24} fontWeight={700}>Your AI agent adds 5 tests to the suite, and records them</text>
+          <text x={90} y={484} fill={GREEN} fontSize={24} fontWeight={700}>5 tests added to the suite, and recorded</text>
           <text x={90} y={524} fill="var(--foreground)" fontSize={23} fontFamily={MONO}>addTag ×2 · removeTag · captureScreenshot · update of a missing project</text>
         </g>
       </svg>

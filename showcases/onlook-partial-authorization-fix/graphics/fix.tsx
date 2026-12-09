@@ -30,10 +30,10 @@ export default function Fix() {
         .ol-fix-rest { animation: ol-fix-in 0.5s ease-out both; animation-delay: calc(var(--caption-missed-start) + 1.6s); }
       `}</style>
       <svg viewBox="0 0 1280 560" style={{ width: "100%", height: "74%", fontFamily: "var(--font-body)" }} preserveAspectRatio="xMidYMid meet">
-        <rect x={60} y={20} width={520} height={62} rx={14} fill="none" stroke="var(--primary)" strokeWidth={3} />
+        <rect x={60} y={20} width={380} height={62} rx={14} fill="none" stroke="var(--primary)" strokeWidth={3} />
         <text x={84} y={61} fill="var(--primary)" fontSize={27} fontFamily={MONO} fontWeight={700}>verifyProjectAccess()</text>
-        <text x={560} y={61} textAnchor="end" fill="var(--support)" fontSize={23}>the fix · 41 lines</text>
-        <path d="M 320 86 V 112" stroke="var(--primary)" strokeWidth={3} />
+        <text x={600} y={61} fill="var(--support)" fontSize={23}>the fix · 41 lines</text>
+        <path d="M 250 86 V 112" stroke="var(--primary)" strokeWidth={3} />
 
         <text x={60} y={140} fill={GREEN} fontSize={24} fontWeight={700}>CHECKED · 5</text>
         {CHECKED.map((n, i) => (

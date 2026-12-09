@@ -47,9 +47,6 @@ export default function Proof() {
             <Row y={330 + i * 70} who="owner" whoColor="var(--foreground)" op={op} check="runs · member ✓" result="succeeds" />
           </g>
         ))}
-        <g className="ol-prf-s" style={{ animationDelay: "calc(var(--caption-owner-start) + 1.4s)" }}>
-          <text x={640} y={508} textAnchor="middle" fill={GREEN} fontSize={27} fontWeight={800}>all 20 tests pass</text>
-        </g>
       </svg>
     </div>
   );

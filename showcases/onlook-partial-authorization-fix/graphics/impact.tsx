@@ -41,7 +41,7 @@ export default function Impact() {
               <path d={`M 316 305 C 360 305, 360 ${y + 44}, 400 ${y + 44}`} fill="none" stroke="var(--support)" strokeWidth={3} />
               <rect x={400} y={y} width={820} height={88} rx={16} fill="var(--secondary)" stroke={RED} strokeWidth={2.5} />
               <text x={430} y={y + 55} fill="var(--foreground)" fontSize={27} fontFamily={MONO}>{c.op}</text>
-              <text x={760} y={y + 55} fill={RED} fontSize={28} fontWeight={700}>{c.effect}</text>
+              <text x={710} y={y + 55} fill={RED} fontSize={26} fontWeight={700}>{c.effect}</text>
               <text x={1192} y={y + 55} textAnchor="end" fill="var(--support)" fontSize={24} fontFamily={MONO}>200 OK</text>
             </g>
           );

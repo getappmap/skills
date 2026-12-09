@@ -47,7 +47,7 @@ export default function App() {
 
         {/* server */}
         <rect x={300} y={40} width={700} height={470} rx={20} fill="var(--secondary)" stroke="var(--border)" strokeWidth={2} />
-        <text x={330} y={86} fill="var(--muted-foreground)" fontSize={24} fontWeight={700}>SERVER · ABOUT 45 OPERATIONS</text>
+        <text x={330} y={86} fill="var(--muted-foreground)" fontSize={24} fontWeight={700}>SERVER · ABOUT 45 OPERATIONS, 12 SHOWN</text>
         {OPS.map((op, i) => {
           const col = i % 3;
           const row = Math.floor(i / 3);
@@ -64,7 +64,6 @@ export default function App() {
             </g>
           );
         })}
-        <text x={650} y={482} textAnchor="middle" fill="var(--support)" fontSize={24}>… and about 33 more</text>
 
         <Arrow x1={1004} x2={1052} y={265} />
         {/* database */}
@@ -73,7 +72,7 @@ export default function App() {
         <text x={1155} y={294} textAnchor="middle" fill="var(--support)" fontSize={23}>trusts the server</text>
 
         <g className="ol-app-rule">
-          <text x={650} y={548} textAnchor="middle" fill={AMBER} fontSize={27} fontWeight={700}>
+          <text x={650} y={484} textAnchor="middle" fill={AMBER} fontSize={27} fontWeight={700}>
             each one must ask: is the caller a member of P?
           </text>
         </g>

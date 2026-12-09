@@ -11,11 +11,11 @@ const AMBER = "#fbbf24";
 const GREEN = "#4ade80";
 
 const CODE = [
-  { name: "project.update", by: "recorded ✓", covered: true },
-  { name: "project.delete", by: "recorded ✓", covered: true },
-  { name: "project.addTag", by: "no recording", covered: false },
-  { name: "project.removeTag", by: "no recording", covered: false },
-  { name: "project.captureScreenshot", by: "no recording", covered: false },
+  { name: "project.update", by: "tested ✓", covered: true },
+  { name: "project.delete", by: "tested ✓", covered: true },
+  { name: "project.addTag", by: "no test", covered: false },
+  { name: "project.removeTag", by: "no test", covered: false },
+  { name: "project.captureScreenshot", by: "no test", covered: false },
 ];
 
 export default function Coverage() {
@@ -27,8 +27,8 @@ export default function Coverage() {
         .ol-cov-add { animation: ol-cov-in 0.5s ease-out both; animation-delay: var(--caption-added-start); }
       `}</style>
       <svg viewBox="0 0 1280 560" style={{ width: "100%", height: "74%", fontFamily: "var(--font-body)" }} preserveAspectRatio="xMidYMid meet">
-        <text x={60} y={40} fill="var(--muted-foreground)" fontSize={23} fontWeight={700}>CHANGED BY THE FIX</text>
-        <text x={1220} y={40} textAnchor="end" fill="var(--muted-foreground)" fontSize={23} fontWeight={700}>RUN BY A BASELINE RECORDING?</text>
+        <text x={60} y={40} fill="var(--muted-foreground)" fontSize={23} fontWeight={700}>CODE THE FIX CHANGED</text>
+        <text x={1220} y={40} textAnchor="end" fill="var(--muted-foreground)" fontSize={23} fontWeight={700}>RUN BY A TEST?</text>
         {CODE.map((c, i) => {
           const y = 58 + i * 70;
           const row = (
@@ -47,7 +47,7 @@ export default function Coverage() {
         <g className="ol-cov-add">
           <path d="M 640 410 V 432 M 626 422 L 640 438 L 654 422" stroke={GREEN} strokeWidth={4} fill="none" />
           <rect x={60} y={444} width={1160} height={100} rx={16} fill="var(--secondary)" stroke={GREEN} strokeWidth={3} />
-          <text x={90} y={484} fill={GREEN} fontSize={24} fontWeight={700}>Your AI agent adds 5 tests, and records them</text>
+          <text x={90} y={484} fill={GREEN} fontSize={24} fontWeight={700}>Your AI agent adds 5 tests to the suite, and records them</text>
           <text x={90} y={524} fill="var(--foreground)" fontSize={23} fontFamily={MONO}>addTag ×2 · removeTag · captureScreenshot · update of a missing project</text>
         </g>
       </svg>

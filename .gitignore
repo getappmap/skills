@@ -1,2 +1,5 @@
 .DS_Store
 .studio/
+
+# Local secrets, such as the ElevenLabs API key Showcase Studio reads. Never commit.
+.env

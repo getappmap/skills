@@ -32,7 +32,7 @@ export default function Solution() {
         <rect x={40} y={16} width={380} height={58} rx={14} fill="none" stroke="var(--primary)" strokeWidth={3} />
         <text x={64} y={55} fill="var(--primary)" fontSize={25} fontFamily={MONO} fontWeight={700}>check membership first</text>
         <text x={440} y={55} fill="var(--support)" fontSize={22}>in every operation on a project</text>
-        <text x={1240} y={55} textAnchor="end" fill="var(--support)" fontSize={22}>like Onlook's PR 3129</text>
+        <text x={1240} y={55} textAnchor="end" fill="var(--support)" fontSize={22}>as the project's own later fix did</text>
         {BEFORE.map((n, i) => (
           <Op key={n} x={40} y={96 + i * 72} name={n} />
         ))}

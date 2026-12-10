@@ -460,6 +460,18 @@ test('discover: the first entry has nothing to compare against', (t) => {
 
 // --- suitability assessment ------------------------------------------------
 
+test("assessAppMap: collects calls' own labels", () => {
+  const assessment = assessAppMap({
+    classMap: [{ type: 'class', children: [{ type: 'function', labels: ['crypto.pkey'] }] }],
+    events: [
+      { event: 'call', defined_class: 'OpenSSL::PKey::RSA', method_id: 'sign', labels: ['crypto.algorithm.RSA'] },
+      { event: 'return' },
+    ],
+  });
+
+  assert.deepEqual(assessment.labels, ['crypto.algorithm.RSA', 'crypto.pkey']);
+});
+
 test('assessAppMap: reports useful shape metrics', () => {
   const assessment = assessAppMap({
     classMap: [{ type: 'class', children: [

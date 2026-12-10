@@ -1,6 +1,6 @@
 ---
 name: appmap-archive
-description: Package AppMap recordings as an AppMap archive (one .tar per revision), the form the other skills take when they compare two revisions. Makes the archive from a list of recording files or directories without changing them, and explains the three ways to hand two sides to appmap-review, appmap-analyze and appmap-diagram - committed gold traces, two archives, or two directories of recordings. Use when asked to archive, package, or hand over AppMap recordings, or when another skill needs the base and head recordings of a change. It does not record anything and does not check out or run a revision.
+description: Package runtime evidence for before-and-after behavioral comparisons across branches, revisions or environments. Package AppMap recordings as an AppMap archive (one .tar per revision), the form the other skills take when they compare two revisions. Makes the archive from a list of recording files or directories without changing them, and explains the three ways to hand two sides to appmap-review, appmap-analyze and appmap-diagram - committed gold traces, two archives, or two directories of recordings. Use when asked to archive, package, or hand over AppMap recordings, or when another skill needs the base and head recordings of a change. It does not record anything and does not check out or run a revision.
 ---
 
 # Skill: AppMap Archive

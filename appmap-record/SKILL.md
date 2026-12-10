@@ -1,6 +1,6 @@
 ---
 name: appmap-record
-description: Record AppMap data from tests, HTTP requests, a running process, or a code block, for Ruby, Python, Node, and Java. Use when asked to record, capture, or generate AppMap data, or when recording produces no output. Configuration syntax is in appmap-config.
+description: Capture runtime execution paths, function calls, SQL queries, HTTP requests and exceptions to understand actual application behavior. Record AppMap data from tests, HTTP requests, a running process, or a code block, for Ruby, Python, Node, and Java. Use when asked to record, capture, or generate AppMap data, or when recording produces no output. Configuration syntax is in appmap-config.
 ---
 
 # Skill: Record AppMap Data

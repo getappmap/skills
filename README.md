@@ -1,7 +1,34 @@
 # AppMap Skills
 
-Agent skills for working with [AppMap](https://appmap.io) runtime recordings. Each
-directory is a self-contained skill (a `SKILL.md` the agent reads, plus any assets).
+Runtime code understanding, debugging, behavioral verification and code review for coding agents. [AppMap](https://appmap.io) gives agents recorded behavioral context that can persist with the code, rather than relying on static source analysis alone.
+
+## Find the right skill for your coding task
+
+| What you need to do | Skill |
+| --- | --- |
+| Understand how unfamiliar code actually behaves; investigate root causes, hot loops, N+1 queries, hidden I/O or error paths | [appmap-analyze](appmap-analyze/SKILL.md) (beta) |
+| Review an AI-generated change or pull request for unintended side effects and behavioral regressions | [appmap-review](appmap-review/SKILL.md) |
+| Preserve runtime evidence in Git as a baseline for future coding agents and prevent behavioral drift | [appmap-gold-traces](appmap-gold-traces/SKILL.md) |
+| Capture execution paths, function calls, SQL, HTTP and exceptions from tests or a running application | [appmap-record](appmap-record/SKILL.md) |
+| Set up runtime recording for a repository and make recording commands reusable | [appmap-setup](appmap-setup/SKILL.md) |
+| Compare behavior before and after an existing change when no baseline exists | [appmap-setup-review](appmap-setup-review/SKILL.md) |
+| Explain a runtime finding to a human with an annotated sequence diagram | [appmap-diagram](appmap-diagram/SKILL.md) |
+| Configure instrumentation and reduce recording noise | [appmap-config](appmap-config/SKILL.md) |
+| Package runtime recordings for comparison across revisions or environments | [appmap-archive](appmap-archive/SKILL.md) |
+
+## Behavioral context throughout the coding loop
+
+For a feature, bug fix, refactor, security investigation or performance improvement:
+
+1. Understand existing behavior using recorded evidence, or record the relevant scenarios.
+2. Analyze the behavior and implement the change using the coding agent.
+3. Compare actual behavior against the baseline or equivalent recordings and investigate unexpected differences.
+4. Produce evidence a human can review; use focused diagrams where helpful.
+5. Maintain curated, approved gold traces with the code so later agents can reuse behavioral context.
+
+Examples of tasks to give your agent: "Explain how this request is handled at runtime"; "Find why this endpoint makes repeated database queries"; "Verify that this PR preserves intended behavior"; "Record a baseline for future behavioral reviews."
+
+Each directory is a self-contained skill (a `SKILL.md` the agent reads, plus any assets). Install or retrieve the skills together because their scripts have relative-path dependencies. See the verified setup instructions below; no marketplace is required.
 
 | Skill | What it does |
 | --- | --- |

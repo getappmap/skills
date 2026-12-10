@@ -1,6 +1,6 @@
 ---
 name: appmap-setup
-description: Set up AppMap recording in a repository - confirm the AppMap tools are installed where the other skills expect them, get one unit test and one integration test recording, prune noisy classes from the recordings, and write the working record commands into gold_traces/manifest.yaml so every later session records the same way. Use when asked to set up, install, or configure AppMap recording for a project. Does not curate gold traces or run a review; see appmap-setup-review for that.
+description: Set up runtime analysis and reusable recording commands for coding agents working in a repository. Set up AppMap recording in a repository - confirm the AppMap tools are installed where the other skills expect them, get one unit test and one integration test recording, prune noisy classes from the recordings, and write the working record commands into gold_traces/manifest.yaml so every later session records the same way. Use when asked to set up, install, or configure AppMap recording for a project. Does not curate gold traces or run a review; see appmap-setup-review for that.
 ---
 
 # Skill: AppMap Recording Setup

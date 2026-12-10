@@ -1,6 +1,6 @@
 ---
 name: appmap-config
-description: Configure what AppMap records. Covers appmap.yml (packages, exclude, shallow, appmap_dir, one config per project) and function labels, with syntax for Ruby, Python, Node, and Java verified against each agent's test suite. Use when creating the starting config, cutting noise from recordings, or applying labels the review suggested.
+description: Configure runtime instrumentation and reduce trace noise for code understanding, debugging and behavioral verification. Configure what AppMap records. Covers appmap.yml (packages, exclude, shallow, appmap_dir, one config per project) and function labels, with syntax for Ruby, Python, Node, and Java verified against each agent's test suite. Use when creating the starting config, cutting noise from recordings, or applying labels the review suggested.
 allowed-tools: Bash, Read, Write, Edit, Glob, Grep, WebFetch, WebSearch
 ---
 

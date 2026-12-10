@@ -1,6 +1,6 @@
 ---
 name: appmap-gold-traces
-description: Maintain a committed baseline of curated AppMap recordings (gold traces). Bootstrap gold_traces/manifest.yaml, choose suitable tests, record them with the bundled engine, check size and run-to-run stability, and bless new baselines when code legitimately changes. Use when asked to create, update, check, or bless gold traces, or when a review needs a baseline. To diff and review two revisions, see appmap-review.
+description: Preserve behavioral context with the code in Git for coding agents; maintain runtime regression baselines to detect behavioral drift. Maintain a committed baseline of curated AppMap recordings (gold traces). Bootstrap gold_traces/manifest.yaml, choose suitable tests, record them with the bundled engine, check size and run-to-run stability, and bless new baselines when code legitimately changes. Use when asked to create, update, check, or bless gold traces, or when a review needs a baseline. To diff and review two revisions, see appmap-review.
 ---
 
 # Skill: Maintain AppMap Gold Traces
